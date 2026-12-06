@@ -1,0 +1,158 @@
+---
+title: Translation policy
+description: How informative translations of agent-manifest-spec.org pages are made, marked, licensed and maintained, and which texts always remain in English.
+section: Governance
+---
+
+# Translation policy
+
+Status: ratified by the steward on 2026-12-06. Applies to every page of
+agent-manifest-spec.org published in a language other than English.
+
+## 1. Authority
+
+The English edition is the only authoritative text.
+Every translation is informative and non-normative. Where a translation and the
+English edition differ, the English edition prevails, and the difference is a
+defect of the translation.
+
+The normative specification is Agent Manifest v1.0 in English, as deposited
+under DOI 10.5281/zenodo.18833956. No translation changes, extends or
+interprets it.
+
+## 2. What always remains in English
+
+The following are kept in English, unchanged, permanently. They are never
+translated and never replaced by a translation:
+
+- the normative text of the specification (spec/) and its JSON Schema;
+- TERMINOLOGY.md, the governed vocabulary;
+- machine-readable contracts and representations: the schema, .well-known
+  files, llms.txt, registry formats, citation representations of Works
+  (works/*/cite.*), and the commands, options and output of the
+  command-line interface (CLI);
+- the historical records in nist-comment/, kept exactly as they were filed.
+
+Explanatory documentation may receive informative translations, page by page,
+under this policy.
+
+An independent explanatory guide may be written in another language about any
+of the texts listed above, including the specification and TERMINOLOGY.md. Such
+a guide is a separate document, not a translation: it does not reproduce the
+original as a translated text, it is marked as informative, it links the
+English original, and it never stands in for it. Each guide requires a
+recorded decision.
+
+Operational tools (Ambassador, Diplomat, the CLI) keep an English interface
+for now. This is a scope decision, not an omission.
+
+## 3. The name
+
+"Agent Manifest" is a proper name and is never translated, in any language or
+context. A translated page glosses it on first mention, for example in
+Spanish: "Agent Manifest — una declaración estructurada que un agente publica
+antes de actuar".
+
+When a Spanish text refers to an individual document rather than to the
+project, it writes "una declaración Agent Manifest" (preferred) or "un
+*manifest*" in italics. The word "manifiesto" is not used: it names a statement
+of principles, a different thing, and collides with the Works type `manifesto`.
+
+Other proper names of the project (Ambassador, Diplomat, Declaration Layer when
+it names the project's layer) are not translated either.
+
+## 4. Languages
+
+Spanish is the only language of the pilot phase (section 9). This is not a
+permanent limit: adding a language is a recorded decision, taken after the
+pilot has been evaluated, and is noted in CHANGELOG.md.
+
+## 5. How a translation is made
+
+- A translation may be drafted with machine assistance. Every line is then
+  reviewed by a human who reads both languages, against the English original,
+  before publication. A translation without that review is never published.
+- The steward approves every translation before it is merged.
+
+## 6. Licensing
+
+A translation is an adaptation of its source. Before a page is translated, the
+licence that applies to that source is determined from its provenance, its
+version and the records that actually exist for it (repository history,
+licence files, releases and deposit records), not from a notice alone. Any
+discrepancy between a notice and those records is resolved and documented
+before the page is translated. The licence so determined is recorded in the
+pull request that adds the translation:
+
+- the translated page carries the licence verified for its source, credits
+  that page as its original, and states that it is a translation;
+- material that the source reproduces under other terms (quotations,
+  third-party text, figures or code) keeps its own terms in the translation;
+- material dedicated to the public domain (such as the JSON Schema under
+  CC0 1.0) is not re-licensed by being translated or quoted;
+- a translation does not change the licence history of its source. Historical
+  licences are preserved in full: releases published under Apache License 2.0,
+  including the specification until 26 June 2026 and the Zenodo records
+  deposited under that licence, remain under the terms they were published
+  with.
+
+Where a page states its licence explicitly, that statement governs; otherwise
+the licence of the repository file it is built from applies.
+
+## 7. How a translation is marked
+
+Each translated page:
+
+- lives under /<lang>/ with a slug in its own language (for example
+  /es/que-es-esto/) and is self-canonical;
+- declares in its front matter `lang`, `translation_of` (the path of the
+  English page), `source_sha256` (the hash of the English text it
+  translates) and `source_reviewed` (the date of that review);
+- shows a visible notice that it is an informative, non-normative
+  translation, links the English original and states that the English
+  edition prevails.
+
+The English page declares nothing. The reciprocal hreflang links, the
+x-default link and the sitemap alternates are generated from the single
+`translation_of` declaration. No new Jekyll plugin is used for translations.
+
+## 8. Keeping translations current
+
+- A change to an English page is never blocked by a translation.
+- When the English text changes, the automated checks detect it (the
+  translation's `source_sha256` no longer matches its source). Drift is
+  reported, not repaired automatically.
+- A stale translation shows, on the page itself, a dated notice that the
+  English original has changed since the translation was reviewed, with a
+  link to the current English text. The notice is driven by one front matter
+  key of the translation, `source_changed`, the date the drift was detected.
+  The change that alters the English page adds that date; it does not touch
+  the translated text. The automated checks fail while a drifted translation
+  lacks `source_changed`, and while a current one still carries it.
+- A stale translation must be reviewed within 30 days of the date the drift
+  was detected. The review ends in one of three decisions, recorded in
+  CHANGELOG.md with its reason:
+  1. update the translation and its `source_sha256`;
+  2. keep it online with the stale notice, stating why and until when;
+  3. withdraw it.
+- A translation is never withdrawn automatically. When one is withdrawn, its
+  URL keeps resolving: the page is replaced by a short bridge page, built by
+  the site's own layout, that says the translation was withdrawn and on what
+  date, links the English original, and carries
+  `<meta name="robots" content="noindex">`. Its hreflang links and its sitemap
+  entry are removed at the same time.
+
+## 9. Pilot phase
+
+The pilot is a single pair: WHAT_THIS_IS.md and /es/que-es-esto/.
+Further pages are translated only after at least 30 days of observation and a
+recorded decision. The observation covers indexing, hreflang recognition and
+change detection. Change detection may be shown by a real change to the
+English page or by a controlled, reproducible test; public content is never
+changed only to satisfy the observation period.
+
+## 10. Contributions
+
+Proposed translations and corrections are welcome as issues or pull requests.
+They are accepted under the licence that applies to the page they translate
+(section 6) and follow this policy.
