@@ -46,10 +46,14 @@ function translations() {
   return files
     .map((file) => ({ file, raw: read(file) }))
     .map((p) => ({ ...p, fm: frontMatter(p.raw) }))
-    .filter((p) => p.fm.translation_of);
+    .filter((p) => p.fm.translation_of || p.fm.withdrawn_from);
 }
 
-const PAGES = translations();
+// Pages that currently translate a source. A withdrawn translation (bridge page,
+// TRANSLATION_POLICY.md section 8) keeps its file but is checked in
+// translation-lifecycle.test.js.
+const ALL_PAGES = translations();
+const PAGES = ALL_PAGES.filter((p) => p.fm.translation_of);
 
 // Drift between a translation and its English source. The English change is
 // never blocked: it only has to add the date it was detected (`source_changed`)
@@ -72,7 +76,7 @@ export function driftState(fm, sourceBytes) {
 const NEVER_TRANSLATED = [/^spec\//, /^TERMINOLOGY\.md$/, /^nist-comment\//, /schema\.json$/, /^works\/.*\/cite\.[a-z]+$/, /^llms\.txt$/, /^\.well-known\//];
 
 test('the pilot translation exists and is the only one (one pair first)', () => {
-  assert.deepEqual(PAGES.map((p) => p.file), ['es/que-es-esto.md']);
+  assert.deepEqual(ALL_PAGES.map((p) => p.file), ['es/que-es-esto.md']);
 });
 
 for (const p of PAGES) {
@@ -172,7 +176,7 @@ function i18nData() {
   return out;
 }
 const UI = i18nData();
-const NOTICE_KEYS = ['language_name', 'language_nav', 'og_locale', 'notice_title', 'notice_body', 'reviewed_on', 'stale_title', 'stale_body'];
+const NOTICE_KEYS = ['language_name', 'language_nav', 'og_locale', 'notice_title', 'notice_body', 'reviewed_on', 'stale_title', 'stale_body', 'withdrawn_title', 'withdrawn_body'];
 
 test('i18n data: every translation language has every interface string', () => {
   assert.ok(UI.en?.language_name && UI.en?.og_locale, 'English entry');
@@ -217,7 +221,7 @@ test('default layout: the language link exists only where a published translatio
 // Controlled, reproducible drift test: the pilot source is altered in memory
 // only, so change detection is shown without touching any public page.
 test('drift detection: an in-memory change to the source is detected and needs source_changed', () => {
-  const [p] = PAGES;
+  const p = PAGES[0] ?? { fm: { translation_of: 'WHAT_THIS_IS.md', source_sha256: createHash('sha256').update(readFileSync(join(REPO_ROOT, 'WHAT_THIS_IS.md'))).digest('hex') } };
   const src = readFileSync(join(REPO_ROOT, p.fm.translation_of));
   const altered = Buffer.concat([src, Buffer.from('\n')]);
   const { source_changed, ...unmarked } = p.fm;

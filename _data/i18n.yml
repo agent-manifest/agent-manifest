@@ -16,3 +16,5 @@ es:
   reviewed_on: Traducción revisada el %date%.
   stale_title: Traducción desactualizada.
   stale_body: Se detectó el %date% que el original en inglés había cambiado después de la revisión de esta traducción. Consulte el texto vigente en %source%.
+  withdrawn_title: Traducción retirada.
+  withdrawn_body: Esta traducción se retiró el %date%. Consulte el original en inglés, que es el texto vigente, en %source%.

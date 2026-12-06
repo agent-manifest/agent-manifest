@@ -5,7 +5,10 @@
   `translation_of: <path of the English source>` in one direction only; the
   reciprocal hreflang set below is derived from that single declaration, so the
   English page never has to know that a translation exists. Interface strings
-  and og:locale come from _data/i18n.yml, one entry per language.
+  and og:locale come from _data/i18n.yml, one entry per language. A withdrawn
+  translation declares `withdrawn_on` and `withdrawn_from` instead of
+  `translation_of`: it renders as a noindex bridge page and drops out of the
+  hreflang set and the language link because it no longer declares a source.
 {%- endcomment -%}
 {%- assign page_lang = page.lang | default: site.lang | default: "en" -%}
 {%- assign ui = site.data.i18n[page_lang] -%}
@@ -29,6 +32,9 @@
   <meta name="theme-color" content="#f5f4f0">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="{{ page.canonical_url | default: page.url | absolute_url }}">
+{%- if page.withdrawn_on %}
+  <meta name="robots" content="noindex">
+{%- endif %}
 {%- if source_page and translations.size > 0 %}
   <link rel="alternate" hreflang="{{ source_page.lang | default: site.lang | default: 'en' }}" href="{{ source_page.canonical_url | default: source_page.url | absolute_url }}">
   {%- for t in translations %}
@@ -154,7 +160,17 @@
         {%- endif %}
       </aside>
       {%- endif %}
+      {%- if page.withdrawn_on %}
+      {%- assign withdrawn_source = site.pages | where: "path", page.withdrawn_from | first -%}
+      {%- assign withdrawn_lang = withdrawn_source.lang | default: site.lang | default: "en" -%}
+      {%- capture source_link %}<a href="{{ withdrawn_source.url }}" hreflang="{{ withdrawn_lang }}" lang="{{ withdrawn_lang }}">{{ withdrawn_source.title | escape }}</a>{% endcapture %}
+      <h1>{{ page.title | escape }}</h1>
+      <aside class="translation-notice" role="note" lang="{{ page_lang }}">
+        <p><strong>{{ ui.withdrawn_title }}</strong> {{ ui.withdrawn_body | replace: "%date%", page.withdrawn_on | replace: "%source%", source_link }}</p>
+      </aside>
+      {%- else %}
       {{ content }}
+      {%- endif %}
     </div>
   </main>
   <footer class="site">
