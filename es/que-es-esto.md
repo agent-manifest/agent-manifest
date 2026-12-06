@@ -48,7 +48,7 @@ en inglés.
 
 No prescribe comportamiento en tiempo de ejecución.
 No impone cumplimiento.
-No depende de ninguna tecnología en particular.
+No depende de ninguna pila tecnológica específica.
 
 ---
 
@@ -62,7 +62,7 @@ No es:
 - una propuesta de negocio
 - un documento de marketing
 
-Los sistemas de ejecución, los mecanismos de aplicación y las herramientas
+Los sistemas de ejecución, los mecanismos de control de cumplimiento y las herramientas
 operativas quedan deliberadamente fuera del alcance de la especificación central.
 
 Pueden existir implementaciones, pero son estructuralmente independientes de la
@@ -75,7 +75,7 @@ capa de declaración.
 Puede:
 
 - leerlo
-- citarlo
+- referenciarlo
 - criticarlo
 - extenderlo
 
@@ -84,7 +84,7 @@ No necesita permiso.
 Si este documento influye en cómo diseña, gobierna o razona sobre agentes, esa
 influencia es voluntaria.
 
-Adoptarlo no implica respaldo de quienes lo mantienen.
+La adopción no implica respaldo de quienes lo mantienen.
 
 ---
 
@@ -101,9 +101,9 @@ mínima, declarativa y versionada.
 
 - [Specification v1.0](/spec/v1.0/agent_manifest_v1.0.html): el texto normativo.
 - [JSON Schema](/spec/v1.0/schema.json): la forma legible por máquinas.
-- [Examples](/examples/): declaraciones que cubren los campos definidos.
+- [Examples](/examples/): declaraciones que cubren el conjunto de campos declarados.
 - [Command-line interface (CLI)](/docs/cli/): cómo validar una declaración contra el esquema.
 - [Why this exists](/WHY_THIS_EXISTS.html): el problema que aborda la capa.
 - [Relation to adjacent specifications](/docs/comparison.html): su lugar junto a A2A, MCP, agents.json, OASF y Agent Spec.
-- [Governance](/GOVERNANCE.html): administración del proyecto y fuente de verdad.
-- [Contact](/contact/): cómo comunicarse con el responsable del proyecto.
+- [Governance](/GOVERNANCE.html): custodia del proyecto y fuente de verdad.
+- [Contact](/contact/): cómo comunicarse con quien mantiene el proyecto.
