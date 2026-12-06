@@ -62,8 +62,9 @@ No es:
 - una propuesta de negocio
 - un documento de marketing
 
-Los sistemas de ejecución, los mecanismos de control de cumplimiento y las herramientas
-operativas quedan deliberadamente fuera del alcance de la especificación central.
+Los sistemas de ejecución, los mecanismos para hacer cumplir las reglas y las
+herramientas operativas quedan deliberadamente fuera del alcance de la
+especificación central.
 
 Pueden existir implementaciones, pero son estructuralmente independientes de la
 capa de declaración.
