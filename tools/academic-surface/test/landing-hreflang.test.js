@@ -1,4 +1,4 @@
-// P-8 (audit 2026-07-25, R-04): the validator requires reciprocal web.hreflang
+// The validator requires reciprocal web.hreflang
 // for translated Works (ASV-WEB-004), and the landing generator must render it.
 
 import test from 'node:test';

@@ -159,7 +159,7 @@ function build() {
 
   entries.sort((a, b) => (a.loc < b.loc ? -1 : a.loc > b.loc ? 1 : 0));
 
-  // Alternate-language editions (audit 2026-07-25, §6.2). A translation names its
+  // Alternate-language editions. A translation names its
   // English source with `translation_of:`; that one-way declaration is the only
   // source of the hreflang set, exactly as in _layouts/default.html, so the
   // sitemap and the HTML cannot disagree. With no translation in the repository

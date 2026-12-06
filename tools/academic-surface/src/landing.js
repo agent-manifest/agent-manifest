@@ -74,7 +74,7 @@ function twitterMeta(work) {
   return lines.join('\n');
 }
 
-// Alternate-language links (ASV-WEB-004, audit 2026-07-25 R-04 / P-8). The
+// Alternate-language links (rule ASV-WEB-004). The
 // validator already requires reciprocal `web.hreflang`; this renders it. Each
 // edition stays self-canonical and lists itself plus every declared alternate,
 // so both ends of a pair carry the same set. A Work without translations emits
