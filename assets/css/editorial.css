@@ -58,6 +58,16 @@ nav.breadcrumb ol{ list-style:none; display:flex; flex-wrap:wrap; gap:.4rem; pad
 nav.breadcrumb li{ color:var(--ink-2); }
 nav.breadcrumb li+li::before{ content:"/"; padding-right:.4rem; color:var(--ink-faint); }
 nav.breadcrumb [aria-current="page"]{ color:var(--ink); }
+/* Link to the other language edition; rendered only where a translation exists. */
+nav.breadcrumb li.lang-switch{ margin-left:auto; }
+nav.breadcrumb li.lang-switch::before{ content:none; }
+
+/* Alert (Part IV): left rule, sunken ground, muted register. Used for the
+   translation notice; rare by design. */
+.translation-notice{ border-left:2px solid var(--rule-strong); background:var(--paper-sunk);
+  padding:var(--s-3) var(--s-4); margin:0 0 var(--s-6); color:var(--ink-2); font-size:.8125rem; }
+.translation-notice p+p{ margin-top:var(--s-2); }
+.translation-notice strong{ color:var(--ink); font-weight:500; }
 
 main{ padding:var(--s-7) 0 var(--s-8); }
 

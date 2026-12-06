@@ -69,7 +69,7 @@ export function driftState(fm, sourceBytes) {
 // Surfaces that stay in English permanently (TRANSLATION_POLICY.md section 2):
 // normative text, schema, governed vocabulary, machine contracts, citations and
 // the historical NIST comment.
-const NEVER_TRANSLATED = [/^spec\//, /^docs\/cli\//, /^TERMINOLOGY\.md$/, /^works\//, /^nist-comment\//, /schema\.json$/];
+const NEVER_TRANSLATED = [/^spec\//, /^TERMINOLOGY\.md$/, /^nist-comment\//, /schema\.json$/, /^works\/.*\/cite\.[a-z]+$/, /^llms\.txt$/, /^\.well-known\//];
 
 test('the pilot translation exists and is the only one (one pair first)', () => {
   assert.deepEqual(PAGES.map((p) => p.file), ['es/que-es-esto.md']);
@@ -83,7 +83,14 @@ for (const p of PAGES) {
     assert.notEqual(fm.lang, 'en');
     assert.ok(existsSync(join(REPO_ROOT, fm.translation_of)), `missing source ${fm.translation_of}`);
     assert.match(fm.source_sha256 ?? '', /^[0-9a-f]{64}$/);
-    assert.match(fm.source_reviewed ?? '', /^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  test(`${file}: is published only after a recorded human review`, () => {
+    const reviewed = /^\d{4}-\d{2}-\d{2}$/.test(fm.source_reviewed ?? '') && Boolean(fm.reviewed_by);
+    if (fm.source_reviewed !== undefined || fm.reviewed_by !== undefined) {
+      assert.ok(reviewed, 'source_reviewed (YYYY-MM-DD) and reviewed_by go together');
+    }
+    if (!reviewed) assert.equal(fm.published, 'false', 'no human review recorded: the page must carry published: false');
   });
 
   test(`${file}: is served under /${fm.lang}/ with its own permalink`, () => {
@@ -140,6 +147,7 @@ test('default layout: hreflang is derived from translation_of, including x-defau
 test('default layout: a translation shows the non-normative notice', () => {
   const layout = read('_layouts', 'default.html');
   assert.match(layout, /if page\.translation_of and source_page/);
+  assert.match(layout, /if page\.source_reviewed %\} Traducción revisada el/);
   assert.match(layout, /no normativa/);
   assert.match(layout, /prevalece el original en inglés/);
 });
@@ -171,4 +179,17 @@ test('TRANSLATION_POLICY.md exists and keeps the rules these tests enforce', () 
   for (const key of ['translation_of', 'source_sha256', 'source_reviewed', 'source_changed', 'noindex', 'never withdrawn automatically']) {
     assert.ok(policy.includes(key), `policy no longer mentions ${key}`);
   }
+});
+
+test('policy exclusions: explanatory pages may be translated, protected contracts may not', () => {
+  const blocked = (f) => NEVER_TRANSLATED.some((re) => re.test(f));
+  for (const f of ['docs/cli/index.md', 'works/e-principle/index.md', 'WHY_THIS_EXISTS.md']) assert.equal(blocked(f), false, f);
+  for (const f of ['spec/v1.0/spec.md', 'TERMINOLOGY.md', 'nist-comment/index.md', 'works/e-principle/cite.bib', 'llms.txt']) assert.equal(blocked(f), true, f);
+});
+
+test('default layout: the language switch appears only where a translation exists', () => {
+  const layout = read('_layouts', 'default.html');
+  const i = layout.indexOf('class="lang-switch"');
+  assert.ok(i > 0);
+  assert.match(layout.slice(0, i), /if source_page and translations\.size > 0 %\}\s*\{%- if page\.translation_of %\}\s*<li $/);
 });

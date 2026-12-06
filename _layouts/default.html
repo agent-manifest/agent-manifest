@@ -128,6 +128,15 @@
         <li><a href="{{ page.section_url }}">{{ page.section }}</a></li>
         {%- endif %}
         <li aria-current="page">{{ page.title | escape }}</li>
+        {%- if source_page and translations.size > 0 %}
+        {%- if page.translation_of %}
+        <li class="lang-switch"><a href="{{ source_page.url }}" hreflang="en" lang="en">English</a></li>
+        {%- else %}
+        {%- for t in translations %}
+        <li class="lang-switch"><a href="{{ t.url }}" hreflang="{{ t.lang }}" lang="{{ t.lang }}">{% case t.lang %}{% when "es" %}Español{% else %}{{ t.lang }}{% endcase %}</a></li>
+        {%- endfor %}
+        {%- endif %}
+        {%- endif %}
       </ol>
     </div>
   </nav>
@@ -139,7 +148,7 @@
         Esta página traduce <a href="{{ source_page.url }}" hreflang="{{ source_page.lang | default: site.lang | default: 'en' }}" lang="en">{{ source_page.title | escape }}</a>.
         Si difieren, prevalece el original en inglés. La especificación normativa es solo la edición inglesa de
         <a href="/spec/v1.0/agent_manifest_v1.0.html" hreflang="en" lang="en">Agent Manifest v1.0</a>.
-        Traducción revisada el {{ page.source_reviewed }}.</p>
+        {%- if page.source_reviewed %} Traducción revisada el {{ page.source_reviewed }}.{% endif %}</p>
         {%- if page.source_changed %}
         <p class="translation-stale"><strong>Traducción desactualizada.</strong>
         Se detectó el {{ page.source_changed }} que el original en inglés había cambiado después de la revisión de esta traducción.
