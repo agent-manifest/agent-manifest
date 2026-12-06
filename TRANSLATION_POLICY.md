@@ -117,8 +117,23 @@ Each translated page:
   edition prevails.
 
 The English page declares nothing. The reciprocal hreflang links, the
-x-default link and the sitemap alternates are generated from the single
-`translation_of` declaration. No new Jekyll plugin is used for translations.
+x-default link, the sitemap alternates and the language link are generated
+from the single `translation_of` declaration. Interface strings (the notices
+and language names) live in one data file, `_data/i18n.yml`, with one entry per
+language, so a new language adds an entry and does not change the layout. No
+new Jekyll plugin is used for translations.
+
+The language link, shown at the end of the page header:
+
+- appears only on a page that has a published counterpart in another
+  language, and links only to published editions; a translation marked
+  `published: false` or withdrawn is never linked;
+- names each language in that language (English, Español), as plain text;
+- uses no flags, icons or buttons, and no element outside the editorial
+  system;
+- is an ordinary link inside a labelled navigation landmark, reachable by
+  keyboard and announced by assistive technology with its language;
+- wraps with the header on narrow screens and is hidden in print.
 
 ## 8. Keeping translations current
 
@@ -147,8 +162,9 @@ x-default link and the sitemap alternates are generated from the single
   URL keeps resolving: the page is replaced by a short bridge page, built by
   the site's own layout, that says the translation was withdrawn and on what
   date, links the English original, and carries
-  `<meta name="robots" content="noindex">`. Its hreflang links and its sitemap
-  entry are removed at the same time.
+  `<meta name="robots" content="noindex">`. The bridge page does not declare
+  `translation_of`, so no hreflang link, sitemap alternate or language link
+  points to it.
 
 ## 9. Pilot phase
 

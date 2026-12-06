@@ -51,6 +51,12 @@ header.site .surface{ color:var(--ink-2); font-size:.8125rem; font-family:var(--
 .boundary-rule::before{ content:""; position:absolute; left:0; top:-1px;
   width:var(--boundary-seg); border-top:2px solid var(--ink); }
 header.site .boundary-rule{ flex:0 0 100%; margin-top:var(--s-4); }
+/* Language link (proposed component, pending ratification; TRANSLATION_POLICY.md
+   section 7): the other edition's language named in its own language, plain
+   text link, no flags or icons; rendered only where a published translation
+   exists. Sits at the end of the masthead line and wraps on narrow screens. */
+header.site .lang-switch{ margin-left:auto; display:flex; gap:var(--s-3);
+  font-family:var(--mono); font-size:.8125rem; }
 
 nav.breadcrumb{ border-bottom:1px solid var(--rule); font-family:var(--mono); font-size:.75rem;
   letter-spacing:.02em; }
@@ -58,9 +64,6 @@ nav.breadcrumb ol{ list-style:none; display:flex; flex-wrap:wrap; gap:.4rem; pad
 nav.breadcrumb li{ color:var(--ink-2); }
 nav.breadcrumb li+li::before{ content:"/"; padding-right:.4rem; color:var(--ink-faint); }
 nav.breadcrumb [aria-current="page"]{ color:var(--ink); }
-/* Link to the other language edition; rendered only where a translation exists. */
-nav.breadcrumb li.lang-switch{ margin-left:auto; }
-nav.breadcrumb li.lang-switch::before{ content:none; }
 
 /* Alert (Part IV): left rule, sunken ground, muted register. Used for the
    translation notice; rare by design. */
@@ -332,7 +335,7 @@ dl.status dd{ font-size:.6875rem; color:var(--ok); letter-spacing:.06em;
 
 @media print{
   body{ background:#fff; font-size:10pt; }
-  .skip,nav.breadcrumb,header.site .surface{ display:none; }
+  .skip,nav.breadcrumb,header.site .surface,header.site .lang-switch{ display:none; }
   a{ color:inherit; }
   pre,.ascii-diagram{ font-size:7.5pt; }
 }

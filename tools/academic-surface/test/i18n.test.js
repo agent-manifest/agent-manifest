@@ -144,12 +144,74 @@ test('default layout: hreflang is derived from translation_of, including x-defau
   assert.match(layout, /hreflang="x-default"/);
 });
 
-test('default layout: a translation shows the non-normative notice', () => {
+test('TRANSLATION_POLICY.md exists and keeps the rules these tests enforce', () => {
+  const policy = read('TRANSLATION_POLICY.md');
+  for (const key of ['translation_of', 'source_sha256', 'source_reviewed', 'source_changed', 'noindex', 'never withdrawn automatically']) {
+    assert.ok(policy.includes(key), `policy no longer mentions ${key}`);
+  }
+});
+
+test('policy exclusions: explanatory pages may be translated, protected contracts may not', () => {
+  const blocked = (f) => NEVER_TRANSLATED.some((re) => re.test(f));
+  for (const f of ['docs/cli/index.md', 'works/e-principle/index.md', 'WHY_THIS_EXISTS.md']) assert.equal(blocked(f), false, f);
+  for (const f of ['spec/v1.0/spec.md', 'TERMINOLOGY.md', 'nist-comment/index.md', 'works/e-principle/cite.bib', 'llms.txt']) assert.equal(blocked(f), true, f);
+});
+
+// Interface strings live in _data/i18n.yml, one entry per language, so the
+// layout carries no translated text and a new language does not change it.
+function i18nData() {
+  const out = {};
+  let lang = null;
+  for (const line of read('_data', 'i18n.yml').split('\n')) {
+    if (/^\s*#/.test(line) || !line.trim()) continue;
+    const top = line.match(/^([a-z]{2}(?:-[A-Za-z0-9]+)?):\s*$/);
+    if (top) { lang = top[1]; out[lang] = {}; continue; }
+    const kv = line.match(/^  ([a-z_]+):\s*(.*)$/);
+    if (kv && lang) out[lang][kv[1]] = kv[2];
+  }
+  return out;
+}
+const UI = i18nData();
+const NOTICE_KEYS = ['language_name', 'language_nav', 'og_locale', 'notice_title', 'notice_body', 'reviewed_on', 'stale_title', 'stale_body'];
+
+test('i18n data: every translation language has every interface string', () => {
+  assert.ok(UI.en?.language_name && UI.en?.og_locale, 'English entry');
+  for (const p of PAGES) for (const key of NOTICE_KEYS) assert.ok(UI[p.fm.lang]?.[key], `${p.fm.lang}.${key}`);
+});
+
+test('i18n data: Spanish notice wording (non-normative, English prevails, detection date)', () => {
+  assert.match(UI.es.notice_title, /no normativa/);
+  assert.match(UI.es.notice_body, /prevalece el original en inglés/);
+  assert.match(UI.es.notice_body, /%source%/);
+  assert.match(UI.es.notice_body, /%spec%/);
+  assert.match(UI.es.stale_body, /^Se detectó el %date% que el original en inglés había cambiado/);
+  assert.match(UI.es.stale_body, /%source%/);
+  assert.equal(UI.es.language_name, 'Español');
+  assert.equal(UI.en.language_name, 'English');
+});
+
+test('default layout: no translated text, strings and og:locale from _data/i18n.yml', () => {
+  const layout = read('_layouts', 'default.html');
+  assert.doesNotMatch(layout, /Traducción|Español|Consult[aá]/);
+  assert.match(layout, /assign ui = site\.data\.i18n\[page_lang\]/);
+  assert.match(layout, /og_locale = page\.og_locale \| default: ui\.og_locale \| default: "en_US"/);
+});
+
+test('default layout: notice, review date and stale notice are driven by front matter', () => {
   const layout = read('_layouts', 'default.html');
   assert.match(layout, /if page\.translation_of and source_page/);
-  assert.match(layout, /if page\.source_reviewed %\} Traducción revisada el/);
-  assert.match(layout, /no normativa/);
-  assert.match(layout, /prevalece el original en inglés/);
+  assert.match(layout, /if page\.source_reviewed %\} \{\{ ui\.reviewed_on/);
+  assert.match(layout, /if page\.source_changed %\}/);
+  assert.match(layout, /ui\.stale_body \| replace: "%date%", page\.source_changed/);
+});
+
+test('default layout: the language link exists only where a published translation exists', () => {
+  const layout = read('_layouts', 'default.html');
+  const i = layout.indexOf('<nav class="lang-switch"');
+  assert.ok(i > 0);
+  assert.match(layout.slice(0, i), /if source_page and translations\.size > 0 %\}\s*$/);
+  assert.match(layout, /<nav class="lang-switch" aria-label="\{\{ ui\.language_nav/);
+  assert.doesNotMatch(layout, /flag|emoji|<img[^>]*lang-switch/i);
 });
 
 // Controlled, reproducible drift test: the pilot source is altered in memory
@@ -165,31 +227,4 @@ test('drift detection: an in-memory change to the source is detected and needs s
   assert.equal(drifted.problems.length, 1);
   assert.deepEqual(driftState({ ...unmarked, source_changed: '2099-01-01' }, altered).problems, []);
   assert.equal(driftState({ ...unmarked, source_changed: '2099-01-01' }, src).problems.length, 1);
-});
-
-test('default layout: a translation marked source_changed shows the dated stale notice', () => {
-  const layout = read('_layouts', 'default.html');
-  assert.match(layout, /if page\.source_changed/);
-  assert.match(layout, /Traducción desactualizada/);
-  assert.match(layout, /Se detectó el \{\{ page\.source_changed \}\} que el original en inglés había cambiado/);
-});
-
-test('TRANSLATION_POLICY.md exists and keeps the rules these tests enforce', () => {
-  const policy = read('TRANSLATION_POLICY.md');
-  for (const key of ['translation_of', 'source_sha256', 'source_reviewed', 'source_changed', 'noindex', 'never withdrawn automatically']) {
-    assert.ok(policy.includes(key), `policy no longer mentions ${key}`);
-  }
-});
-
-test('policy exclusions: explanatory pages may be translated, protected contracts may not', () => {
-  const blocked = (f) => NEVER_TRANSLATED.some((re) => re.test(f));
-  for (const f of ['docs/cli/index.md', 'works/e-principle/index.md', 'WHY_THIS_EXISTS.md']) assert.equal(blocked(f), false, f);
-  for (const f of ['spec/v1.0/spec.md', 'TERMINOLOGY.md', 'nist-comment/index.md', 'works/e-principle/cite.bib', 'llms.txt']) assert.equal(blocked(f), true, f);
-});
-
-test('default layout: the language switch appears only where a translation exists', () => {
-  const layout = read('_layouts', 'default.html');
-  const i = layout.indexOf('class="lang-switch"');
-  assert.ok(i > 0);
-  assert.match(layout.slice(0, i), /if source_page and translations\.size > 0 %\}\s*\{%- if page\.translation_of %\}\s*<li $/);
 });
