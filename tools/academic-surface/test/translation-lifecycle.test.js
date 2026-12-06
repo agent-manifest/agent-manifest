@@ -45,6 +45,23 @@ function frontMatter(raw) {
 const recorded = (changelog, permalink, date) =>
   changelog.split('\n').some((l) => l.includes(permalink) && l.includes(date));
 
+// Does CHANGELOG record this page on some date strictly between `after` and
+// `before` (a republication between two withdrawals)? `before` may be null.
+const recordedBetween = (changelog, permalink, after, before) =>
+  changelog.split('\n').filter((l) => l.includes(permalink))
+    .some((l) => (l.match(/\d{4}-\d{2}-\d{2}/g) ?? []).some((d) => d > after && (!before || d < before)));
+
+// Every withdrawal date the page's file has ever carried in its git history
+// must still be in its front matter history. Returns null in a shallow clone,
+// where the history is not available.
+export function lostWithdrawals(file, fm, cwd) {
+  if (execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd, encoding: 'utf8' }).trim() === 'true') return null;
+  const log = execFileSync('git', ['log', '-p', '--format=', '--', file], { cwd, encoding: 'utf8' });
+  const seen = new Set([...log.matchAll(/^[+-](?:withdrawn_on|previously_withdrawn):\s*(.*)$/gm)].flatMap((m) => m[1].match(/\d{4}-\d{2}-\d{2}/g) ?? []));
+  const kept = new Set([...(fm.previously_withdrawn ?? '').split(/\s+/), fm.withdrawn_on].filter(Boolean));
+  return [...seen].filter((d) => !kept.has(d)).sort();
+}
+
 export function lifecycleState(fm, { changelog, sourceBytes }) {
   const problems = [];
   const previous = (fm.previously_withdrawn ?? '').split(/\s+/).filter(Boolean);
@@ -52,6 +69,17 @@ export function lifecycleState(fm, { changelog, sourceBytes }) {
     if (!DATE.test(d)) problems.push(`previously_withdrawn: ${d} is not YYYY-MM-DD`);
     else if (!recorded(changelog, fm.permalink, d)) problems.push(`no CHANGELOG entry for ${fm.permalink} withdrawn on ${d}`);
   }
+  // The history is append-only and chronological; every earlier withdrawal was
+  // followed by a republication, which CHANGELOG records before the next event.
+  const events = [...previous, ...(fm.withdrawn_on !== undefined ? [fm.withdrawn_on] : [])];
+  for (let i = 1; i < events.length; i++) {
+    if (!(events[i - 1] < events[i])) problems.push(`withdrawal history out of order: ${events[i - 1]} then ${events[i]}`);
+  }
+  previous.forEach((d, i) => {
+    if (DATE.test(d) && !recordedBetween(changelog, fm.permalink, d, events[i + 1] ?? null)) {
+      problems.push(`no CHANGELOG entry for the republication of ${fm.permalink} after the withdrawal on ${d}`);
+    }
+  });
 
   if (fm.withdrawn_on !== undefined) {
     if (fm.translation_of) problems.push('a withdrawn page must not declare translation_of');
@@ -84,7 +112,9 @@ const BASE = { lang: 'es', permalink: '/es/x/', translation_of: 'X.md', source_s
 const REVIEWED = { ...BASE, source_reviewed: '2027-01-10', reviewed_by: 'Reviewer' };
 const LOG = [
   '- Withdrew the Spanish translation /es/x/ on 2027-03-01: reason.',
-  '- Republished the Spanish translation /es/x/ on 2027-04-02 after review.'
+  '- Republished the Spanish translation /es/x/ on 2027-04-02 after review.',
+  '- Withdrew the Spanish translation /es/x/ on 2027-06-01: reason.',
+  '- Republished the Spanish translation /es/x/ on 2027-07-05 after review.'
 ].join('\n');
 const ctx = (sourceBytes = SOURCE, changelog = LOG) => ({ sourceBytes, changelog });
 
@@ -119,6 +149,24 @@ test('republication keeps the history and requires a new review after the withdr
   assert.match(lifecycleState(republished, ctx(SOURCE, '')).problems.join(), /no CHANGELOG entry/);
 });
 
+test('two consecutive cycles of withdrawal and republication keep every event', () => {
+  const { translation_of, ...rest } = REVIEWED;
+  const steps = [
+    ['withdrawn', { ...rest, withdrawn_from: 'X.md', withdrawn_on: '2027-03-01' }],
+    ['published', { ...REVIEWED, source_reviewed: '2027-04-02', previously_withdrawn: '2027-03-01' }],
+    ['withdrawn', { ...rest, source_reviewed: '2027-04-02', withdrawn_from: 'X.md', withdrawn_on: '2027-06-01', previously_withdrawn: '2027-03-01' }],
+    ['published', { ...REVIEWED, source_reviewed: '2027-07-05', previously_withdrawn: '2027-03-01 2027-06-01' }]
+  ];
+  for (const [state, fm] of steps) assert.deepEqual(lifecycleState(fm, ctx()), { state, problems: [] });
+  const [, , , last] = steps.map(([, fm]) => fm);
+  // Out of order, or a republication missing from CHANGELOG, is rejected.
+  assert.match(lifecycleState({ ...last, previously_withdrawn: '2027-06-01 2027-03-01' }, ctx()).problems.join(), /out of order/);
+  const noFirstRepublication = LOG.split('\n').filter((l) => !l.includes('2027-04-02')).join('\n');
+  assert.match(lifecycleState(last, ctx(SOURCE, noFirstRepublication)).problems.join(), /republication of \/es\/x\/ after the withdrawal on 2027-03-01/);
+  // A second withdrawal dated before the first is rejected.
+  assert.match(lifecycleState({ ...steps[2][1], withdrawn_on: '2027-02-01' }, ctx()).problems.join(), /out of order/);
+});
+
 // ---- the repository itself ----------------------------------------------
 
 const langPages = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '*.md'], { cwd: REPO_ROOT, encoding: 'utf8' })
@@ -134,6 +182,14 @@ test('every translated or withdrawn page in the repository is in a valid state',
     assert.ok(src && existsSync(join(REPO_ROOT, src)), `${file}: source ${src}`);
     const { problems } = lifecycleState(fm, { changelog, sourceBytes: readFileSync(join(REPO_ROOT, src)) });
     assert.deepEqual(problems, [], file);
+  }
+});
+
+test('no withdrawal recorded in a page\'s git history has been dropped from its front matter', (t) => {
+  for (const { file, fm } of langPages) {
+    const lost = lostWithdrawals(file, fm, REPO_ROOT);
+    if (lost === null) { t.diagnostic('shallow clone: git history not available'); return; }
+    assert.deepEqual(lost, [], `${file}: withdrawal dates missing from previously_withdrawn`);
   }
 });
 

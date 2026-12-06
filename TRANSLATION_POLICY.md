@@ -179,7 +179,10 @@ component of the editorial charter
   spaces), which is never removed.
 - Every withdrawal and every republication is recorded in CHANGELOG.md with
   the page's URL, the date and the reason. The automated checks fail if a
-  withdrawal date in front matter has no CHANGELOG entry.
+  withdrawal in the front matter history, or the republication that followed
+  it, has no CHANGELOG entry; if the history is not in chronological order; or
+  if a withdrawal date that the page's file carried in its git history is
+  missing from it.
 
 ## 9. Pilot phase
 

@@ -24,6 +24,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Full history: the translation life-cycle test checks that no
+          # withdrawal recorded in a page's git history has been dropped.
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
