@@ -1,5 +1,26 @@
+{%- comment -%}
+  Language is a property of the page, not of the template (audit 2026-07-25, P-7).
+  `lang` comes from front matter, then from _config.yml, then "en"; with no
+  front matter every page renders exactly as before. A translation declares
+  `translation_of: <path of the English source>` in one direction only; the
+  reciprocal hreflang set below is derived from that single declaration, so the
+  English page never has to know that a translation exists.
+{%- endcomment -%}
+{%- assign page_lang = page.lang | default: site.lang | default: "en" -%}
+{%- case page_lang -%}
+  {%- when "es" -%}{%- assign og_locale = "es_LA" -%}
+  {%- else -%}{%- assign og_locale = "en_US" -%}
+{%- endcase -%}
+{%- assign og_locale = page.og_locale | default: og_locale -%}
+{%- if page.translation_of -%}
+  {%- assign source_page = site.pages | where: "path", page.translation_of | first -%}
+  {%- assign translations = site.pages | where: "translation_of", page.translation_of -%}
+{%- else -%}
+  {%- assign source_page = page -%}
+  {%- assign translations = site.pages | where: "translation_of", page.path -%}
+{%- endif -%}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ page_lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +30,13 @@
   <meta name="theme-color" content="#f5f4f0">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="{{ page.canonical_url | default: page.url | absolute_url }}">
+{%- if source_page and translations.size > 0 %}
+  <link rel="alternate" hreflang="{{ source_page.lang | default: site.lang | default: 'en' }}" href="{{ source_page.canonical_url | default: source_page.url | absolute_url }}">
+  {%- for t in translations %}
+  <link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.canonical_url | default: t.url | absolute_url }}">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ source_page.canonical_url | default: source_page.url | absolute_url }}">
+{%- endif %}
 
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -19,7 +47,7 @@
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:description" content="{{ page.description | default: site.description | strip_newlines | escape }}">
   <meta property="og:url" content="{{ page.canonical_url | default: page.url | absolute_url }}">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="{{ og_locale }}">
   <meta property="og:image" content="{{ '/og-image.png' | absolute_url }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -39,7 +67,7 @@
     "headline": {{ page.title | jsonify }},
     "description": {{ page.description | default: site.description | strip_newlines | jsonify }},
     "url": {{ page.canonical_url | default: page.url | absolute_url | jsonify }},
-    "inLanguage": "en",
+    "inLanguage": {{ page_lang | jsonify }},
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "isPartOf": {
       "@type": "WebSite",
@@ -105,6 +133,15 @@
   </nav>
   <main id="main">
     <div class="wrap">
+      {%- if page.translation_of and source_page %}
+      <aside class="translation-notice" role="note" lang="{{ page_lang }}">
+        <p><strong>Traducción informativa, no normativa.</strong>
+        Esta página traduce <a href="{{ source_page.url }}" hreflang="{{ source_page.lang | default: site.lang | default: 'en' }}" lang="en">{{ source_page.title | escape }}</a>.
+        Si difieren, prevalece el original en inglés. La especificación normativa es solo la edición inglesa de
+        <a href="/spec/v1.0/agent_manifest_v1.0.html" hreflang="en" lang="en">Agent Manifest v1.0</a>.
+        Traducción revisada el {{ page.source_reviewed }}.</p>
+      </aside>
+      {%- endif %}
       {{ content }}
     </div>
   </main>
