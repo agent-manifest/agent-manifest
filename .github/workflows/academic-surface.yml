@@ -1,18 +1,16 @@
 name: Academic Surface
 
+# Besides the Works generator, this suite checks the public site itself
+# (site-discovery, site-editorial, surface-parity and others), and those tests
+# read root pages, _layouts and llms.txt. A paths filter limited to tools/ and
+# works/ would let an edit to those files reach main without the checks that
+# cover it, so the workflow runs on every pull request and on every push to
+# main, as sitemap.yml does.
 on:
   pull_request:
-    paths:
-      - "tools/academic-surface/**"
-      - "works/**"
-      - ".github/workflows/academic-surface.yml"
   push:
     branches:
       - main
-    paths:
-      - "tools/academic-surface/**"
-      - "works/**"
-      - ".github/workflows/academic-surface.yml"
 
 permissions:
   contents: read
