@@ -71,7 +71,9 @@ pilot has been evaluated, and is noted in CHANGELOG.md.
 
 - A translation may be drafted with machine assistance. Every line is then
   reviewed by a human who reads both languages, against the English original,
-  before publication. A translation without that review is never published.
+  before publication. A translation without that review is never published:
+  until `source_reviewed` and `reviewed_by` record it, the page carries
+  `published: false`. An automated check is not a human review.
 - The steward approves every translation before it is merged.
 
 ## 6. Licensing
@@ -96,8 +98,9 @@ pull request that adds the translation:
   deposited under that licence, remain under the terms they were published
   with.
 
-Where a page states its licence explicitly, that statement governs; otherwise
-the licence of the repository file it is built from applies.
+A licence notice on a page is one of those records. It does not prevail on its
+own: where it disagrees with the source's provenance, version or other records,
+the discrepancy is resolved and documented as above before translating.
 
 ## 7. How a translation is marked
 
@@ -107,7 +110,8 @@ Each translated page:
   /es/que-es-esto/) and is self-canonical;
 - declares in its front matter `lang`, `translation_of` (the path of the
   English page), `source_sha256` (the hash of the English text it
-  translates) and `source_reviewed` (the date of that review);
+  translates), and, once the human review of section 5 has been done,
+  `source_reviewed` (the date of that review) and `reviewed_by` (who did it);
 - shows a visible notice that it is an informative, non-normative
   translation, links the English original and states that the English
   edition prevails.

@@ -141,6 +141,12 @@ function build() {
 
     const loc = urlFor(file);
 
+    // Jekyll does not build a page whose front matter says `published: false`.
+    if (/^published:\s*false\s*$/m.test(frontMatter(file) ?? '')) {
+      skipped.push([loc, 'published: false']);
+      continue;
+    }
+
     // A page that names another URL as its canonical is a duplicate rendering.
     // /spec/v1.0/spec.html is the Markdown form of the specification and says so
     // in its own front matter; the canonical HTML edition is already listed.

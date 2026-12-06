@@ -6,7 +6,7 @@ permalink: /es/que-es-esto/
 lang: es
 translation_of: WHAT_THIS_IS.md
 source_sha256: 218d70064ce92e2fdda4bfa688cbe91615cf5677179e4810d71be7506dc1e800
-source_reviewed: 2026-12-06
+published: false
 ---
 
 # Qué es esto
@@ -106,4 +106,4 @@ mínima, declarativa y versionada.
 - [Why this exists](/WHY_THIS_EXISTS.html): el problema que aborda la capa.
 - [Relation to adjacent specifications](/docs/comparison.html): su lugar junto a A2A, MCP, agents.json, OASF y Agent Spec.
 - [Governance](/GOVERNANCE.html): administración del proyecto y fuente de verdad.
-- [Contact](/contact/): cómo comunicarse con el responsable del proyecto (se atiende en inglés y en español).
+- [Contact](/contact/): cómo comunicarse con el responsable del proyecto.

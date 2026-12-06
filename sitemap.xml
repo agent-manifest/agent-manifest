@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://agent-manifest-spec.org/</loc>
     <lastmod>2026-08-27</lastmod>
@@ -71,9 +71,6 @@
   <url>
     <loc>https://agent-manifest-spec.org/WHAT_THIS_IS.html</loc>
     <lastmod>2026-07-21</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agent-manifest-spec.org/WHAT_THIS_IS.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://agent-manifest-spec.org/es/que-es-esto/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://agent-manifest-spec.org/WHAT_THIS_IS.html"/>
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/WHY_THIS_EXISTS.html</loc>
@@ -126,13 +123,6 @@
   <url>
     <loc>https://agent-manifest-spec.org/docs/registration-demo.html</loc>
     <lastmod>2026-07-20</lastmod>
-  </url>
-  <url>
-    <loc>https://agent-manifest-spec.org/es/que-es-esto/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agent-manifest-spec.org/WHAT_THIS_IS.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://agent-manifest-spec.org/es/que-es-esto/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://agent-manifest-spec.org/WHAT_THIS_IS.html"/>
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/evaluations/</loc>
@@ -192,14 +182,14 @@
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/works/</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/works/declaration-layers/</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/works/e-principle/</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>
