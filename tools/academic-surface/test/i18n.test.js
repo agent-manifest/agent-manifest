@@ -50,6 +50,21 @@ function translations() {
 
 const PAGES = translations();
 
+// Drift between a translation and its English source. The English change is
+// never blocked: it only has to add the date it was detected (`source_changed`)
+// to the translation's front matter, which makes the layout show the dated
+// stale notice. A current translation must not carry that key.
+export function driftState(fm, sourceBytes) {
+  const actual = createHash('sha256').update(sourceBytes).digest('hex');
+  const stale = actual !== fm.source_sha256;
+  const problems = [];
+  if (fm.source_changed !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(fm.source_changed)) problems.push(`source_changed must be YYYY-MM-DD, got ${fm.source_changed}`);
+  if (stale && !fm.source_changed) problems.push(`source changed (now ${actual.slice(0, 12)}): add source_changed: <date detected> to ${fm.translation_of}'s translation`);
+  if (!stale && fm.source_changed) problems.push('translation is current: remove source_changed');
+  if (stale && fm.source_changed && fm.source_reviewed && fm.source_changed < fm.source_reviewed) problems.push('source_changed predates source_reviewed');
+  return { actual, stale, problems };
+}
+
 // Surfaces that stay in English permanently (audit §8.3 decision 5 and §8.6):
 // normative text, schema, governed vocabulary, machine contracts, citations and
 // the historical NIST comment.
@@ -85,13 +100,10 @@ for (const p of PAGES) {
     assert.doesNotMatch(raw, /Manifiesto del Agente/i);
   });
 
-  test(`${file}: source hash is current, or the drift is reported`, (t) => {
-    const actual = createHash('sha256').update(readFileSync(join(REPO_ROOT, fm.translation_of))).digest('hex');
-    if (actual !== fm.source_sha256) {
-      // Reported, not repaired, and English is never blocked (audit §6.1 step 2).
-      t.diagnostic(`STALE: ${file} translates ${fm.translation_of} at ${fm.source_sha256.slice(0, 12)}, source is now ${actual.slice(0, 12)}`);
-    }
-    assert.ok(true);
+  test(`${file}: a drifted source is marked with source_changed, a current one is not`, (t) => {
+    const state = driftState(fm, readFileSync(join(REPO_ROOT, fm.translation_of)));
+    if (state.stale) t.diagnostic(`STALE: ${file} translates ${fm.translation_of} at ${fm.source_sha256.slice(0, 12)}, source is now ${state.actual.slice(0, 12)}`);
+    assert.deepEqual(state.problems, []);
   });
 
   test(`${file}: the English source carries no translation metadata`, () => {
@@ -129,4 +141,33 @@ test('default layout: a translation shows the non-normative notice', () => {
   assert.match(layout, /if page\.translation_of and source_page/);
   assert.match(layout, /no normativa/);
   assert.match(layout, /prevalece el original en inglés/);
+});
+
+// Controlled, reproducible drift test: the pilot source is altered in memory
+// only, so change detection is shown without touching any public page.
+test('drift detection: an in-memory change to the source is detected and needs source_changed', () => {
+  const [p] = PAGES;
+  const src = readFileSync(join(REPO_ROOT, p.fm.translation_of));
+  const altered = Buffer.concat([src, Buffer.from('\n')]);
+  const { source_changed, ...unmarked } = p.fm;
+  assert.equal(driftState(unmarked, src).stale, false);
+  const drifted = driftState(unmarked, altered);
+  assert.equal(drifted.stale, true);
+  assert.equal(drifted.problems.length, 1);
+  assert.deepEqual(driftState({ ...unmarked, source_changed: '2099-01-01' }, altered).problems, []);
+  assert.equal(driftState({ ...unmarked, source_changed: '2099-01-01' }, src).problems.length, 1);
+});
+
+test('default layout: a translation marked source_changed shows the dated stale notice', () => {
+  const layout = read('_layouts', 'default.html');
+  assert.match(layout, /if page\.source_changed/);
+  assert.match(layout, /Traducción desactualizada/);
+  assert.match(layout, /cambió el \{\{ page\.source_changed \}\}/);
+});
+
+test('TRANSLATION_POLICY.md exists and keeps the rules these tests enforce', () => {
+  const policy = read('TRANSLATION_POLICY.md');
+  for (const key of ['translation_of', 'source_sha256', 'source_reviewed', 'source_changed', 'noindex', 'never withdrawn automatically']) {
+    assert.ok(policy.includes(key), `policy no longer mentions ${key}`);
+  }
 });

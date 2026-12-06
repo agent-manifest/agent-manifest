@@ -140,6 +140,11 @@
         Si difieren, prevalece el original en inglés. La especificación normativa es solo la edición inglesa de
         <a href="/spec/v1.0/agent_manifest_v1.0.html" hreflang="en" lang="en">Agent Manifest v1.0</a>.
         Traducción revisada el {{ page.source_reviewed }}.</p>
+        {%- if page.source_changed %}
+        <p class="translation-stale"><strong>Traducción desactualizada.</strong>
+        El original en inglés cambió el {{ page.source_changed }}, después de la revisión de esta traducción.
+        Consultá el texto vigente en <a href="{{ source_page.url }}" hreflang="{{ source_page.lang | default: site.lang | default: 'en' }}" lang="en">{{ source_page.title | escape }}</a>.</p>
+        {%- endif %}
       </aside>
       {%- endif %}
       {{ content }}
