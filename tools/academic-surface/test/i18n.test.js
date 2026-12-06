@@ -228,3 +228,17 @@ test('drift detection: an in-memory change to the source is detected and needs s
   assert.deepEqual(driftState({ ...unmarked, source_changed: '2099-01-01' }, altered).problems, []);
   assert.equal(driftState({ ...unmarked, source_changed: '2099-01-01' }, src).problems.length, 1);
 });
+
+// The editorial charter and its machine mirror never diverge (EDITORIAL-SYSTEM
+// v2.1, VI.2): the LanguageSwitch is listed in Part IV with its amendment, and
+// the CSS that renders it lives in the shared module.
+test('editorial charter: LanguageSwitch is in the closed component set and in editorial.js', () => {
+  const charter = read('tools', 'academic-surface', 'docs', 'EDITORIAL-SYSTEM-v2.1.md');
+  const partIV = charter.slice(charter.indexOf('# PART IV'), charter.indexOf('# PART V '));
+  assert.match(partIV, /\*\*LanguageSwitch\*\*/);
+  assert.match(charter, /## Appendix G · Proposed amendment: LanguageSwitch/);
+  const mirror = read('tools', 'academic-surface', 'src', 'lib', 'editorial.js');
+  assert.match(mirror, /header\.site \.lang-switch\{/);
+  assert.match(mirror, /\.translation-notice\{ border-left:2px solid var\(--rule-strong\); background:var\(--paper-sunk\)/);
+  assert.match(read('TRANSLATION_POLICY.md'), /LanguageSwitch/);
+});

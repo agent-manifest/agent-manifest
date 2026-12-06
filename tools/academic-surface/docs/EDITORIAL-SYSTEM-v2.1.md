@@ -326,6 +326,7 @@ Every surface is assembled from this closed set. Components have fixed anatomy, 
 - **StatusTable** — name (mono ink) / state (mono, `--ok`), hairline rows. Home only.
 - **LinkList / Pipeline** — home directory and the operational pipeline glyph‑sequence.
 - **Alert** — one restrained note/warning pattern (left rule, sunken ground), rare.
+- **LanguageSwitch** — *proposed amendment, pending the maintainer's ratification (Appendix G).* `nav.lang-switch[aria-label]` at the end of the SiteHeader line; one plain‑text link per other published edition, each language named in its own language (English, Español) with `hreflang` and `lang`; mono register, no flags, icons, buttons or menus. Rendered only where a published translation exists; absent everywhere else. Wraps with the header on narrow screens; hidden in print.
 - **SiteFooter** — institution · license · preservation statement.
 
 The machine mirror of the tokens and shared chrome is `tools/academic-surface/src/lib/editorial.js`; it and Appendix A must always agree.
@@ -451,3 +452,20 @@ A bounded pass to move the ecosystem from "coherent minimalist academic editoria
 **Registered doctrinal observations (not acted on in this pass):**
 - **"Standards Track" (Spec cover + §2).** The Specification cover label reads "Open Specification — Standards Track" and §2 is "Status of This Memo." III.5 bars "standards body"; "Standards Track" is adjacent RFC‑register language that may warrant review for the same reason. Left unchanged by instruction; recorded here for a separate content decision, not the editorial layer.
 - **Literal code fences in the Spec body (pre‑existing, production).** `spec/v1.0/agent_manifest_v1.0.html` contains 36 stray Markdown code‑fence lines (```` ``` ````) in the document body, and the §5.1 ASCII architecture diagram is split by them, so both render as literal text in production. This is a **content/structure defect that predates this pass** (present in the committed production file, not introduced by convergence or this iteration) and lies outside the authorized editorial‑layer scope. It is a blocking‑quality issue for the Specification surface and is flagged for a separate, explicitly authorized content correction (III.3 permits it as a non‑substantive landing correction that changes no citable content).
+
+## Appendix G · Proposed amendment: LanguageSwitch (pending ratification)
+
+**Status:** proposed under VI.2 (Amendment), not yet accepted. Until the maintainer ratifies it, the component exists only on the review branch of the Spanish pilot and in no published page; if it is not ratified, it is removed from Part IV, `editorial.js` and the tests in one change.
+
+**Need.** `TRANSLATION_POLICY.md` (section 7) admits informative translations of non‑normative pages. A reader of either edition must be able to reach the other one, and assistive technology must announce the language of the link. No existing component does this: the Breadcrumb locates a page in the hierarchy, not across editions.
+
+**Justification.** Pillar of accessibility as institutional ethic (II.14) and of orientation (II.11): a reader is never stranded in a language they did not choose. Iconography near‑zero (II.8): languages are named in words, never flags, which conflate language with territory. Buttons vs. links (II.10): changing edition is navigation, so it is a link. Responsive as reflow (II.13): the switch wraps with the header, nothing is hidden behind a menu.
+
+**Anatomy (closed).** `<nav class="lang-switch" aria-label="<language_nav>">` placed after the surface label inside `header.site .wrap`, containing only `<a href hreflang lang>` elements whose text is `language_name` from `_data/i18n.yml`. Tokens: `--mono`, `.8125rem`, gap `--s-3`, link colour as every other link; `margin-left:auto` pushes it to the end of the line. Print: hidden.
+
+**Rendering rule (deterministic).** The layout renders the component only when the page has a published counterpart, derived from `translation_of`: a translation marked `published: false`, or withdrawn (bridge page), is never linked, and a page without published counterparts renders no trace of the component.
+
+**Related pattern, not a new component.** The translation notice and the stale‑translation notice are instances of **Alert** (left rule `--rule-strong`, `--paper-sunk` ground, `--ink-2`, `.8125rem`), with `role="note"`.
+
+**Machine mirror.** `tools/academic-surface/src/lib/editorial.js` (`header.site .lang-switch`, `.translation-notice`, print rule) and the tests in `tools/academic-surface/test/i18n.test.js`.
+

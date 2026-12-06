@@ -86,10 +86,11 @@ export const EDITORIAL_STYLE = `
     .boundary-rule::before{ content:""; position:absolute; left:0; top:-1px;
       width:var(--boundary-seg); border-top:2px solid var(--ink); }
     header.site .boundary-rule{ flex:0 0 100%; margin-top:var(--s-4); }
-    /* Language link (proposed component, pending ratification; TRANSLATION_POLICY.md
-       section 7): the other edition's language named in its own language, plain
-       text link, no flags or icons; rendered only where a published translation
-       exists. Sits at the end of the masthead line and wraps on narrow screens. */
+    /* LanguageSwitch (proposed component pending ratification: EDITORIAL-SYSTEM-v2.1.md
+       Part IV and Appendix G; TRANSLATION_POLICY.md section 7): the other edition's
+       language named in its own language, plain text link, no flags or icons;
+       rendered only where a published translation exists. Sits at the end of the
+       masthead line and wraps on narrow screens. */
     header.site .lang-switch{ margin-left:auto; display:flex; gap:var(--s-3);
       font-family:var(--mono); font-size:.8125rem; }
 

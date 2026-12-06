@@ -123,7 +123,9 @@ and language names) live in one data file, `_data/i18n.yml`, with one entry per
 language, so a new language adds an entry and does not change the layout. No
 new Jekyll plugin is used for translations.
 
-The language link, shown at the end of the page header:
+The language link, shown at the end of the page header, is the LanguageSwitch
+component of the editorial charter
+(tools/academic-surface/docs/EDITORIAL-SYSTEM-v2.1.md, Part IV and Appendix G):
 
 - appears only on a page that has a published counterpart in another
   language, and links only to published editions; a translation marked
