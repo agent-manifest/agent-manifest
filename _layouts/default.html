@@ -1,3 +1,9 @@
+{%- comment -%}
+  Licence: `license:` in front matter (an SPDX key of _data/licenses.yml), else
+  the repository default. The same entry feeds the footer and the JSON-LD.
+{%- endcomment -%}
+{%- assign license_id = page.license | default: site.data.licenses.default -%}
+{%- assign license = site.data.licenses.licenses[license_id] -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,7 +46,7 @@
     "description": {{ page.description | default: site.description | strip_newlines | jsonify }},
     "url": {{ page.canonical_url | default: page.url | absolute_url | jsonify }},
     "inLanguage": "en",
-    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "license": {{ license.url | jsonify }},
     "isPartOf": {
       "@type": "WebSite",
       "name": "Agent Manifest",
@@ -110,7 +116,7 @@
   </main>
   <footer class="site">
     <div class="wrap">
-      <p>Agent Manifest — an open specification for declaring agent identity, authority, and boundaries before execution. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.</p>
+      <p>Agent Manifest — an open specification for declaring agent identity, authority, and boundaries before execution. Content licensed under <a href="{{ license.url }}" rel="license">{{ license.name }}</a>.</p>
       <p>Hernán Alfredo Capucci · <a href="https://orcid.org/0009-0008-7216-3032">ORCID 0009-0008-7216-3032</a> · <a class="doi" href="https://doi.org/10.5281/zenodo.18833956">https://doi.org/10.5281/zenodo.18833956</a> · Preservation of record via Zenodo; citation via DOI.</p>
       <p><a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/SECURITY.html">Security policy</a> · <a href="/GOVERNANCE.html">Governance</a></p>
       <p>Website design and development by OwnSite Studio.</p>
