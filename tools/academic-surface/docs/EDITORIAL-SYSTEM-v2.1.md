@@ -6,7 +6,7 @@
 **Scope boundary (frozen):** the charter governs the *editorial layer only* — identity, language, typography, spacing, color, components, microcopy, information architecture, and the rules for producing publications. It never alters SSOT, Work/Version/Artifact, URLs, canonical, JSON‑LD, Highwire, `citation_*`, exports, Existence Compiler, DEL, SEO/GEO, validators, tests, gates, or determinism. Those are load‑bearing and out of scope.
 **Author:** Hernán Alfredo Capucci.
 **Location:** `tools/…/docs/` (Jekyll `exclude: [tools]`) — never built into the public site.
-**Antecedent & changes:** supersedes v2.0 as the operative charter; the seven precisions applied in this pass are listed in Appendix E. Tokens, components, and archetypes are unchanged from v2.0.
+**Antecedent & changes:** supersedes v2.0 as the operative charter; the seven precisions applied in this pass are listed in Appendix E. Tokens and archetypes are unchanged from v2.0; the component set gained LanguageSwitch by amendment G (ratified 2026-12-06, Appendix G).
 
 ---
 
@@ -326,7 +326,7 @@ Every surface is assembled from this closed set. Components have fixed anatomy, 
 - **StatusTable** — name (mono ink) / state (mono, `--ok`), hairline rows. Home only.
 - **LinkList / Pipeline** — home directory and the operational pipeline glyph‑sequence.
 - **Alert** — one restrained note/warning pattern (left rule, sunken ground), rare.
-- **LanguageSwitch** — *proposed amendment, pending the maintainer's ratification (Appendix G).* `nav.lang-switch[aria-label]` at the end of the SiteHeader line; one plain‑text link per other published edition, each language named in its own language (English, Español) with `hreflang` and `lang`; mono register, no flags, icons, buttons or menus. Rendered only where a published translation exists; absent everywhere else. Wraps with the header on narrow screens; hidden in print.
+- **LanguageSwitch** — *added by amendment G, ratified by the maintainer on 2026-12-06 (Appendix G).* `nav.lang-switch[aria-label]` at the end of the SiteHeader line; one plain‑text link per other published edition, each language named in its own language (English, Español) with `hreflang` and `lang`; mono register, no flags, icons, buttons or menus. Rendered only where a published translation exists; absent everywhere else. Wraps with the header on narrow screens; hidden in print.
 - **SiteFooter** — institution · license · preservation statement.
 
 The machine mirror of the tokens and shared chrome is `tools/academic-surface/src/lib/editorial.js`; it and Appendix A must always agree.
@@ -453,9 +453,9 @@ A bounded pass to move the ecosystem from "coherent minimalist academic editoria
 - **"Standards Track" (Spec cover + §2).** The Specification cover label reads "Open Specification — Standards Track" and §2 is "Status of This Memo." III.5 bars "standards body"; "Standards Track" is adjacent RFC‑register language that may warrant review for the same reason. Left unchanged by instruction; recorded here for a separate content decision, not the editorial layer.
 - **Literal code fences in the Spec body (pre‑existing, production).** `spec/v1.0/agent_manifest_v1.0.html` contains 36 stray Markdown code‑fence lines (```` ``` ````) in the document body, and the §5.1 ASCII architecture diagram is split by them, so both render as literal text in production. This is a **content/structure defect that predates this pass** (present in the committed production file, not introduced by convergence or this iteration) and lies outside the authorized editorial‑layer scope. It is a blocking‑quality issue for the Specification surface and is flagged for a separate, explicitly authorized content correction (III.3 permits it as a non‑substantive landing correction that changes no citable content).
 
-## Appendix G · Proposed amendment: LanguageSwitch (pending ratification)
+## Appendix G · Amendment: LanguageSwitch (ratified 2026-12-06)
 
-**Status:** proposed under VI.2 (Amendment), not yet accepted. Until the maintainer ratifies it, the component exists only on the review branch of the Spanish pilot and in no published page; if it is not ratified, it is removed from Part IV, `editorial.js` and the tests in one change.
+**Status:** amendment under VI.2, **ratified by the maintainer on 2026-12-06** as a component of the closed set, as implemented and documented here. It adds one component and changes no token, existing component, archetype contract or public page; it is therefore not a breaking change and the charter stays at v2.1 (VI.2, Versioning). The component appears on a public page only once a translation is published.
 
 **Need.** `TRANSLATION_POLICY.md` (section 7) admits informative translations of non‑normative pages. A reader of either edition must be able to reach the other one, and assistive technology must announce the language of the link. No existing component does this: the Breadcrumb locates a page in the hierarchy, not across editions.
 

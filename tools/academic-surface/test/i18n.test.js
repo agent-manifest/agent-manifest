@@ -236,7 +236,8 @@ test('editorial charter: LanguageSwitch is in the closed component set and in ed
   const charter = read('tools', 'academic-surface', 'docs', 'EDITORIAL-SYSTEM-v2.1.md');
   const partIV = charter.slice(charter.indexOf('# PART IV'), charter.indexOf('# PART V '));
   assert.match(partIV, /\*\*LanguageSwitch\*\*/);
-  assert.match(charter, /## Appendix G · Proposed amendment: LanguageSwitch/);
+  assert.match(charter, /## Appendix G · Amendment: LanguageSwitch \(ratified 2026-12-06\)/);
+  assert.doesNotMatch(partIV, /LanguageSwitch\*\* — \*proposed/);
   const mirror = read('tools', 'academic-surface', 'src', 'lib', 'editorial.js');
   assert.match(mirror, /header\.site \.lang-switch\{/);
   assert.match(mirror, /\.translation-notice\{ border-left:2px solid var\(--rule-strong\); background:var\(--paper-sunk\)/);
