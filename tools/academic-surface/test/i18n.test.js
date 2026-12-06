@@ -1,7 +1,6 @@
-// Translation invariants for the public site (audit 2026-07-25, P-7, phases 3
-// and 6). Draft rules, pending TRANSLATION_POLICY.md (P-5): they hold for the
-// single pilot pair WHAT_THIS_IS.md -> es/que-es-esto.md and for any page that
-// later declares `translation_of`.
+// Translation invariants for the public site, as set out in
+// TRANSLATION_POLICY.md. They hold for the pilot pair WHAT_THIS_IS.md ->
+// es/que-es-esto.md and for any page that later declares `translation_of`.
 //
 // Design, in short:
 //   * English is the source and never knows a translation exists.
@@ -9,8 +8,10 @@
 //     `source_sha256` (of the English file it translates) and `source_reviewed`.
 //   * The layout derives lang / og:locale / inLanguage and the reciprocal
 //     hreflang set from those keys (one source, see _layouts/default.html).
-//   * A drifted source is reported, not repaired, and never blocks English: a
-//     hash mismatch is emitted as a diagnostic, not as a failure.
+//   * A drifted source never requires the translation to be updated. It does
+//     require the drift to be recorded: the translation must carry
+//     `source_changed` (the date the drift was detected), which makes the
+//     layout show the dated stale notice. CI fails until that date is there.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -65,7 +66,7 @@ export function driftState(fm, sourceBytes) {
   return { actual, stale, problems };
 }
 
-// Surfaces that stay in English permanently (audit §8.3 decision 5 and §8.6):
+// Surfaces that stay in English permanently (TRANSLATION_POLICY.md section 2):
 // normative text, schema, governed vocabulary, machine contracts, citations and
 // the historical NIST comment.
 const NEVER_TRANSLATED = [/^spec\//, /^docs\/cli\//, /^TERMINOLOGY\.md$/, /^works\//, /^nist-comment\//, /schema\.json$/];
@@ -96,7 +97,7 @@ for (const p of PAGES) {
   test(`${file}: keeps "Agent Manifest" as a proper name and never says "manifiesto"`, () => {
     const body = raw.slice(raw.indexOf('\n---', 3) + 4);
     assert.ok(body.includes('Agent Manifest'), 'the proper name must appear untranslated');
-    assert.doesNotMatch(raw, /manifiest[oa]s?\b/i, 'audit §3.2: "manifiesto" is prohibited');
+    assert.doesNotMatch(raw, /manifiest[oa]s?\b/i, '"manifiesto" names a different thing (TRANSLATION_POLICY.md section 3)');
     assert.doesNotMatch(raw, /Manifiesto del Agente/i);
   });
 
@@ -114,8 +115,8 @@ for (const p of PAGES) {
 }
 
 // The layout must take the language from the page. These are template checks;
-// the rendered output is verified with a real Jekyll build (see the session
-// record), because Liquid is not executed here.
+// Liquid is not executed here, so the rendered output is checked with a Jekyll
+// build before a translation is merged.
 test('default layout: <html lang> comes from the page, not a literal', () => {
   const layout = read('_layouts', 'default.html');
   assert.doesNotMatch(layout, /<html lang="en">/);
@@ -162,7 +163,7 @@ test('default layout: a translation marked source_changed shows the dated stale 
   const layout = read('_layouts', 'default.html');
   assert.match(layout, /if page\.source_changed/);
   assert.match(layout, /Traducción desactualizada/);
-  assert.match(layout, /cambió el \{\{ page\.source_changed \}\}/);
+  assert.match(layout, /Se detectó el \{\{ page\.source_changed \}\} que el original en inglés había cambiado/);
 });
 
 test('TRANSLATION_POLICY.md exists and keeps the rules these tests enforce', () => {

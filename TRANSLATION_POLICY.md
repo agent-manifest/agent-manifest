@@ -118,19 +118,23 @@ x-default link and the sitemap alternates are generated from the single
 
 ## 8. Keeping translations current
 
-- A change to an English page is never blocked by a translation.
+- An English page never depends on the immediate maintenance of a
+  translation. Changing it never requires the translation to be updated.
 - When the English text changes, the automated checks detect it (the
   translation's `source_sha256` no longer matches its source). Drift is
-  reported, not repaired automatically.
-- A stale translation shows, on the page itself, a dated notice that the
-  English original has changed since the translation was reviewed, with a
-  link to the current English text. The notice is driven by one front matter
-  key of the translation, `source_changed`, the date the drift was detected.
-  The change that alters the English page adds that date; it does not touch
-  the translated text. The automated checks fail while a drifted translation
-  lacks `source_changed`, and while a current one still carries it.
-- A stale translation must be reviewed within 30 days of the date the drift
-  was detected. The review ends in one of three decisions, recorded in
+  recorded and shown, not repaired automatically.
+- Recording the drift is required. The change that alters the English page
+  adds one front matter key to the translation, `source_changed`: the date on
+  which the drift was detected, which is not necessarily the date of the
+  English change. It does not touch the translated text. The automated checks
+  fail while a drifted translation lacks `source_changed`, and while a current
+  one still carries it. What they enforce is the record and the notice, never
+  an update of the translation.
+- A translation that carries `source_changed` shows, on the page itself, a
+  dated notice that the change to the English original was detected on that
+  date, with a link to the current English text.
+- A stale translation must be reviewed within 30 days of its
+  `source_changed` date. The review ends in one of three decisions, recorded in
   CHANGELOG.md with its reason:
   1. update the translation and its `source_sha256`;
   2. keep it online with the stale notice, stating why and until when;

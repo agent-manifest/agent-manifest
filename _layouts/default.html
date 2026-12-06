@@ -1,5 +1,5 @@
 {%- comment -%}
-  Language is a property of the page, not of the template (audit 2026-07-25, P-7).
+  Language is a property of the page, not of the template.
   `lang` comes from front matter, then from _config.yml, then "en"; with no
   front matter every page renders exactly as before. A translation declares
   `translation_of: <path of the English source>` in one direction only; the
@@ -142,7 +142,7 @@
         Traducción revisada el {{ page.source_reviewed }}.</p>
         {%- if page.source_changed %}
         <p class="translation-stale"><strong>Traducción desactualizada.</strong>
-        El original en inglés cambió el {{ page.source_changed }}, después de la revisión de esta traducción.
+        Se detectó el {{ page.source_changed }} que el original en inglés había cambiado después de la revisión de esta traducción.
         Consultá el texto vigente en <a href="{{ source_page.url }}" hreflang="{{ source_page.lang | default: site.lang | default: 'en' }}" lang="en">{{ source_page.title | escape }}</a>.</p>
         {%- endif %}
       </aside>
