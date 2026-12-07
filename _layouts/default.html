@@ -9,6 +9,9 @@
   translation declares `withdrawn_on` and `withdrawn_from` instead of
   `translation_of`: it renders as a noindex bridge page and drops out of the
   hreflang set and the language link because it no longer declares a source.
+  Licence: `license:` in front matter (an SPDX key of _data/licenses.yml), else
+  the licence of the page a translation translates, else the repository
+  default. The same entry feeds the footer and the JSON-LD.
 {%- endcomment -%}
 {%- assign page_lang = page.lang | default: site.lang | default: "en" -%}
 {%- assign ui = site.data.i18n[page_lang] -%}
@@ -21,6 +24,8 @@
   {%- assign translations = site.pages | where: "translation_of", page.path -%}
 {%- endif -%}
 {%- assign source_lang = source_page.lang | default: site.lang | default: "en" -%}
+{%- assign license_id = page.license | default: source_page.license | default: site.data.licenses.default -%}
+{%- assign license = site.data.licenses.licenses[license_id] -%}
 <!DOCTYPE html>
 <html lang="{{ page_lang }}">
 <head>
@@ -73,7 +78,7 @@
     "description": {{ page.description | default: site.description | strip_newlines | jsonify }},
     "url": {{ page.canonical_url | default: page.url | absolute_url | jsonify }},
     "inLanguage": {{ page_lang | jsonify }},
-    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "license": {{ license.url | jsonify }},
     "isPartOf": {
       "@type": "WebSite",
       "name": "Agent Manifest",
@@ -175,7 +180,7 @@
   </main>
   <footer class="site">
     <div class="wrap">
-      <p>Agent Manifest — an open specification for declaring agent identity, authority, and boundaries before execution. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.</p>
+      <p>Agent Manifest — an open specification for declaring agent identity, authority, and boundaries before execution. Content licensed under <a href="{{ license.url }}" rel="license">{{ license.name }}</a>.</p>
       <p>Hernán Alfredo Capucci · <a href="https://orcid.org/0009-0008-7216-3032">ORCID 0009-0008-7216-3032</a> · <a class="doi" href="https://doi.org/10.5281/zenodo.18833956">https://doi.org/10.5281/zenodo.18833956</a> · Preservation of record via Zenodo; citation via DOI.</p>
       <p><a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/SECURITY.html">Security policy</a> · <a href="/GOVERNANCE.html">Governance</a></p>
       <p>Website design and development by OwnSite Studio.</p>
