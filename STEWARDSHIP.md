@@ -172,6 +172,14 @@ Anyone may read, copy, modify, redistribute and build on that material under
 those terms, without asking, without notifying anyone, and without any decision
 by the steward.
 
+Those are the licences in force today; they were not always the same. The v1.0
+specification was published on 2 March 2026 with DOI `10.5281/zenodo.18833956`
+under CC BY 4.0. Between 4 February and 26 June 2026 the `LICENSE` file of the
+specification repository was the Apache License 2.0, and the versions of that
+period, including two archives preserved in Zenodo (`10.5281/zenodo.18833589`
+and `10.5281/zenodo.18986018`), carry that file. The change of licence does not
+affect the permissions of anyone who obtained earlier versions.
+
 **What is not inherited.** The npm scope, the GitHub organization, the domain,
 the DOIs and the ORCID identity do not pass to anyone through inactivity, and the
 steward does not pass them to anyone through the conditions in this document.
@@ -282,4 +290,4 @@ party and no obligations that anyone may demand be performed. It does not claim
 regulatory standing, certification power, or control over any implementation
 built by anyone else.
 
-Version 1.1 — 4 August 2026.
+Version 1.2 — 7 December 2026.
