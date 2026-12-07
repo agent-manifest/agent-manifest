@@ -90,7 +90,7 @@ example and renaming it would break existing references.
 - `customer-support-tier1.json` — session-scoped support agent
 - `data-processing-agent.json` — transformation pipeline, bounded retention, autonomy level 1
 - `monitoring-observer-agent.json` — observation-only, no remediation
-- `hermes-tweet-social-plugin.json` — social research with human-approved publishing boundaries
+- `hermes-tweet-social-plugin.json` — social research with human-approved publishing boundaries (contributed by Burak Bayır; Apache License 2.0)
 - `policy-advisory-agent.json` — advisory posture, epistemic humility
 - `healthcare-triage-assistant-agent.json` — high-sensitivity domain, life-safety
 - `payment-execution-agent.json` — high-risk financial execution, level 3

@@ -61,3 +61,13 @@ path = "spec/v1.0/schema.json"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Hernán Alfredo Capucci — Agent Manifest Project"
 SPDX-License-Identifier = "CC0-1.0"
+
+# An example contributed by a third party. Burak Bayır added this file on
+# 22 June 2026 (commit 49440a5), when the repository's LICENSE file was the
+# Apache License 2.0; the file has not been modified since. The general
+# annotation above attributed it to the steward, which was inaccurate.
+[[annotations]]
+path = "examples/hermes-tweet-social-plugin.json"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Burak Bayır"
+SPDX-License-Identifier = "Apache-2.0"
