@@ -3,6 +3,9 @@
 // both the visible footer notice and the JSON-LD `license`, so the two cannot
 // disagree. A page declares a licence only from a known key; with no key every
 // page renders exactly as before (CC BY 4.0, REUSE.toml's general licence).
+// A translation inherits the licence of the page it translates; it may declare
+// a different one only with `license_justification:` stating the documented
+// basis, and CI fails otherwise.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -51,14 +54,55 @@ test('layout: footer and JSON-LD read the same resolved licence; no literal lice
   assert.doesNotMatch(layout, /rel="license">CC BY/);
 });
 
+const sitePages = () => execFileSync('git', ['ls-files', '*.md', '*.html'], { cwd: REPO_ROOT, encoding: 'utf8' })
+  .split('\n').filter((f) => f && !f.startsWith('tools/') && !f.startsWith('node_modules/'));
+const frontMatter = (raw) => (raw.startsWith('---') ? raw.slice(3, raw.indexOf('\n---', 3)) : null);
+const field = (fm, k) => {
+  const m = fm && fm.match(new RegExp(`^${k}:\\s*(.*?)\\s*$`, 'm'));
+  return m ? m[1].replace(/^["']|["']$/g, '') : '';
+};
+
 test('pages: a declared licence is a known key (no inferred or free-text licences)', () => {
-  const files = execFileSync('git', ['ls-files', '*.md', '*.html'], { cwd: REPO_ROOT, encoding: 'utf8' })
-    .split('\n').filter((f) => f && !f.startsWith('tools/') && !f.startsWith('node_modules/'));
-  for (const f of files) {
-    const raw = read(f);
-    if (!raw.startsWith('---')) continue;
-    const fm = raw.slice(3, raw.indexOf('\n---', 3));
+  for (const f of sitePages()) {
+    const fm = frontMatter(read(f));
+    if (!fm) continue;
     const m = fm.match(/^license:\s*(\S+)\s*$/m);
     if (m) assert.ok(L.licenses[m[1].replace(/^["']|["']$/g, '')], `${f}: unknown licence ${m[1]}`);
   }
+});
+
+// Mirrors the layout: page.license | source_page.license | default. Returns the
+// problems for one translation, given its front matter and its source's.
+export function translationLicenceProblems(fm, sourceFm, def = L.default) {
+  const own = field(fm, 'license');
+  if (!own) return [];
+  const inherited = field(sourceFm, 'license') || def;
+  if (own === inherited) return [];
+  if (field(fm, 'license_justification')) return [];
+  return [`declares ${own} but its source resolves to ${inherited}, with no license_justification`];
+}
+
+test('translations: inherit the licence of their source unless a divergence is documented', () => {
+  let n = 0;
+  for (const f of sitePages()) {
+    const fm = frontMatter(read(f));
+    const src = field(fm, 'translation_of');
+    if (!src) continue;
+    n++;
+    const sourceFm = frontMatter(read(src));
+    assert.ok(sourceFm !== null, `${f}: translation_of ${src} has no front matter`);
+    assert.deepEqual(translationLicenceProblems(fm, sourceFm), [], f);
+  }
+  assert.ok(n >= 1, 'at least one translation is checked');
+});
+
+test('translations: the licence guard rejects an undocumented divergence', () => {
+  const src = 'title: x';
+  assert.deepEqual(translationLicenceProblems('lang: es', src), []);
+  assert.deepEqual(translationLicenceProblems('license: CC-BY-4.0', src), []);
+  assert.equal(translationLicenceProblems('license: CC0-1.0', src).length, 1);
+  assert.equal(translationLicenceProblems('license: CC-BY-4.0', 'license: CC0-1.0').length, 1);
+  assert.deepEqual(translationLicenceProblems('license: CC0-1.0', 'license: CC0-1.0'), []);
+  assert.deepEqual(translationLicenceProblems('license: CC0-1.0\nlicense_justification: documented basis', src), []);
+  assert.equal(translationLicenceProblems('license: CC0-1.0\nlicense_justification: ', src).length, 1);
 });
