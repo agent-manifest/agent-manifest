@@ -160,13 +160,29 @@ component of the editorial charter
   1. update the translation and its `source_sha256`;
   2. keep it online with the stale notice, stating why and until when;
   3. withdraw it.
-- A translation is never withdrawn automatically. When one is withdrawn, its
-  URL keeps resolving: the page is replaced by a short bridge page, built by
+- A translation is never withdrawn automatically, and never because a date
+  has passed: withdrawal is always a recorded decision. When one is withdrawn,
+  its URL keeps resolving: the page is replaced by a short bridge page, built by
   the site's own layout, that says the translation was withdrawn and on what
   date, links the English original, and carries
   `<meta name="robots" content="noindex">`. The bridge page does not declare
   `translation_of`, so no hreflang link, sitemap alternate or language link
-  points to it.
+  points to it, and it is not listed in the sitemap.
+- Withdrawing is done in the translation's own front matter: `translation_of`
+  is replaced by `withdrawn_from` (the same English path) and `withdrawn_on`
+  (the date of the decision) is added; the other keys stay as a record. The
+  translated text is not deleted from the repository history.
+- A withdrawn translation may be published again. Republishing restores
+  `translation_of`, records a new human review (`source_reviewed` after the
+  withdrawal date, `reviewed_by`) and the current `source_sha256`, and moves the
+  withdrawal date to `previously_withdrawn` (one or more dates, separated by
+  spaces), which is never removed.
+- Every withdrawal and every republication is recorded in CHANGELOG.md with
+  the page's URL, the date and the reason. The automated checks fail if a
+  withdrawal in the front matter history, or the republication that followed
+  it, has no CHANGELOG entry; if the history is not in chronological order; or
+  if a withdrawal date that the page's file carried in its git history is
+  missing from it.
 
 ## 9. Pilot phase
 

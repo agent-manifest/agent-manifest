@@ -147,6 +147,13 @@ function build() {
       continue;
     }
 
+    // A withdrawn translation keeps its URL as a noindex bridge page
+    // (TRANSLATION_POLICY.md section 8), so it is never listed.
+    if (/^withdrawn_on:\s*\S+\s*$/m.test(frontMatter(file) ?? '')) {
+      skipped.push([loc, 'withdrawn translation (noindex bridge page)']);
+      continue;
+    }
+
     // A page that names another URL as its canonical is a duplicate rendering.
     // /spec/v1.0/spec.html is the Markdown form of the specification and says so
     // in its own front matter; the canonical HTML edition is already listed.
