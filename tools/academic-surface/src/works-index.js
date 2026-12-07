@@ -211,7 +211,7 @@ export function toWorksIndexHTML(works) {
     '  </main>',
     siteFooter(
       'Agent Manifest — Academic Surface. This index is licensed under ' +
-      '<a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. ' +
+      '<a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>, except where otherwise noted. ' +
       'Each work carries its own licence on its landing page. Preservation of record via Zenodo; citation via DOI.',
       'Hernán Alfredo Capucci · <a href="https://orcid.org/0009-0008-7216-3032">ORCID 0009-0008-7216-3032</a>'
     )
