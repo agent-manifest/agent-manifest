@@ -6,7 +6,8 @@ permalink: /es/que-es-esto/
 lang: es
 translation_of: WHAT_THIS_IS.md
 source_sha256: 218d70064ce92e2fdda4bfa688cbe91615cf5677179e4810d71be7506dc1e800
-published: false
+source_reviewed: 2026-12-07
+reviewed_by: Hernán Alfredo Capucci
 ---
 
 # Qué es esto
