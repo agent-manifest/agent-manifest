@@ -28,6 +28,33 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Hernán Alfredo Capucci — Agent Manifest Project"
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# The code of the page generator in tools/academic-surface. Its package.json has
+# declared Apache-2.0 since the directory was created on 19 July 2026, after the
+# repository had moved to CC BY 4.0; this annotation makes the file-level record
+# agree with that declaration. It names code only: the source, the tests and the
+# package manifests.
+[[annotations]]
+path = [
+  "tools/academic-surface/src/**",
+  "tools/academic-surface/test/**",
+  "tools/academic-surface/package.json",
+  "tools/academic-surface/package-lock.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Hernán Alfredo Capucci — Agent Manifest Project"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Not code in the sense above: the editorial design module, the source of the
+# site's stylesheet and components. It keeps the general annotation unchanged.
+# The rest of tools/academic-surface (README and docs/, schema/, fixtures/, and
+# content/, which holds the published works and their files, each licensed by
+# its own work.json) is not named by the annotation above and also keeps it.
+[[annotations]]
+path = "tools/academic-surface/src/lib/editorial.js"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Hernán Alfredo Capucci — Agent Manifest Project"
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # The single carve-out. A literal path, not a pattern: it matches one file.
 [[annotations]]
 path = "spec/v1.0/schema.json"
