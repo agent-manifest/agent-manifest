@@ -436,6 +436,8 @@ This repository is licensed **CC BY 4.0**, with a few deliberate exceptions, eac
 
 The schema exception covers that single file and nothing derived from it. The machine-readable statement of every regime is in [`REUSE.toml`](./REUSE.toml); the licence texts are [`CC-BY-4.0`](./LICENSES/CC-BY-4.0.txt), [`CC0-1.0`](./LICENSES/CC0-1.0.txt) and [`Apache-2.0`](./LICENSES/Apache-2.0.txt).
 
+**Licence history.** The v1.0 specification was published on 2 March 2026 with DOI [10.5281/zenodo.18833956](https://doi.org/10.5281/zenodo.18833956) under CC BY 4.0. Since 26 June 2026 this repository has been distributed under CC BY 4.0, and the schema file under CC0 1.0 since August 2026. Between 4 February and 26 June 2026 the repository's `LICENSE` file was the Apache License 2.0. The versions of that period, including two archives preserved in Zenodo ([10.5281/zenodo.18833589](https://doi.org/10.5281/zenodo.18833589) and [10.5281/zenodo.18986018](https://doi.org/10.5281/zenodo.18986018)), carry that file. The change of licence does not affect the permissions of anyone who obtained earlier versions.
+
 ---
 
 ## Authorship
