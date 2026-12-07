@@ -1,0 +1,15 @@
+# Licence a page declares, resolved by the default layout for both the visible
+# footer notice and the JSON-LD `license` (they cannot disagree).
+# A page with no `license:` front matter gets `default`, the general licence of
+# the repository in REUSE.toml. A page declares another key only when that
+# licence is documented by the page's provenance, version and records; keys are
+# SPDX identifiers and an entry is added here only with that evidence.
+# Historical licences of earlier versions and deposits are not changed here.
+default: CC-BY-4.0
+licenses:
+  CC-BY-4.0:
+    name: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  CC0-1.0:
+    name: CC0 1.0
+    url: https://creativecommons.org/publicdomain/zero/1.0/

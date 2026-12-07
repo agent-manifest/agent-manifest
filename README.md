@@ -427,12 +427,14 @@ External works citing Agent Manifest are tracked in [CITATIONS.md](./CITATIONS.m
 
 ## Licensing
 
-This repository is licensed **CC BY 4.0**, with one deliberate exception.
+This repository is licensed **CC BY 4.0**, with a few deliberate exceptions, each recorded file by file in [`REUSE.toml`](./REUSE.toml).
 
+- One example contributed by a third party, [`examples/hermes-tweet-social-plugin.json`](./examples/hermes-tweet-social-plugin.json), is the work of Burak Bayır and is under the **Apache License 2.0**, the licence of this repository on the day it was contributed (22 June 2026).
 - The JSON Schema file [`spec/v1.0/schema.json`](./spec/v1.0/schema.json) is dedicated to the public domain under **CC0 1.0**, so that it can be embedded in other software without attribution obligations. The npm package `@agent-manifest/schema`, which vendors that file, carries the same dedication.
+- The code of the page generator in [`tools/academic-surface`](./tools/academic-surface) is under the **Apache License 2.0**, the licence its `package.json` has declared since the directory was created. The exception covers its source, its tests and its package manifests; the editorial design module, the documentation, the schemas and test data, and the content of the published works in that directory remain **CC BY 4.0**.
 - Everything else — the specification in prose, the documentation, the examples and the governance documents — remains **CC BY 4.0**.
 
-The exception covers that single file and nothing derived from it. The machine-readable statement of both regimes is in [`REUSE.toml`](./REUSE.toml); the licence texts are [`CC-BY-4.0`](./LICENSES/CC-BY-4.0.txt) and [`CC0-1.0`](./LICENSES/CC0-1.0.txt).
+The schema exception covers that single file and nothing derived from it. The machine-readable statement of every regime is in [`REUSE.toml`](./REUSE.toml); the licence texts are [`CC-BY-4.0`](./LICENSES/CC-BY-4.0.txt), [`CC0-1.0`](./LICENSES/CC0-1.0.txt) and [`Apache-2.0`](./LICENSES/Apache-2.0.txt).
 
 **Licence history.** The v1.0 specification was published on 2 March 2026 with DOI [10.5281/zenodo.18833956](https://doi.org/10.5281/zenodo.18833956) under CC BY 4.0. Since 26 June 2026 this repository has been distributed under CC BY 4.0, and the schema file under CC0 1.0 since August 2026. Between 4 February and 26 June 2026 the repository's `LICENSE` file was the Apache License 2.0. The versions of that period, including two archives preserved in Zenodo ([10.5281/zenodo.18833589](https://doi.org/10.5281/zenodo.18833589) and [10.5281/zenodo.18986018](https://doi.org/10.5281/zenodo.18986018)), carry that file. The change of licence does not affect the permissions of anyone who obtained earlier versions.
 

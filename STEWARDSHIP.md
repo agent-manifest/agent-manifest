@@ -163,10 +163,11 @@ said anywhere until now. The licences in force are:
   MIT;
 - the public dataset, a repository: CC0 1.0 Universal.
 
-The specification repository therefore carries two licences at once. That is
-stated in machine-readable form in [`REUSE.toml`](./REUSE.toml): the public
-domain dedication applies to the schema file alone, and every other file in that
-repository remains under CC BY 4.0.
+The specification repository therefore carries more than one licence. That is
+stated file by file, in machine-readable form, in [`REUSE.toml`](./REUSE.toml),
+together with the reason for each exception: the public domain dedication applies
+to the schema file alone, and every file that `REUSE.toml` does not except remains
+under CC BY 4.0.
 
 Anyone may read, copy, modify, redistribute and build on that material under
 those terms, without asking, without notifying anyone, and without any decision
