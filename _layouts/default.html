@@ -1,5 +1,25 @@
+{%- comment -%}
+  Language is a property of the page, not of the template.
+  `lang` comes from front matter, then from _config.yml, then "en"; with no
+  front matter every page renders exactly as before. A translation declares
+  `translation_of: <path of the English source>` in one direction only; the
+  reciprocal hreflang set below is derived from that single declaration, so the
+  English page never has to know that a translation exists. Interface strings
+  and og:locale come from _data/i18n.yml, one entry per language.
+{%- endcomment -%}
+{%- assign page_lang = page.lang | default: site.lang | default: "en" -%}
+{%- assign ui = site.data.i18n[page_lang] -%}
+{%- assign og_locale = page.og_locale | default: ui.og_locale | default: "en_US" -%}
+{%- if page.translation_of -%}
+  {%- assign source_page = site.pages | where: "path", page.translation_of | first -%}
+  {%- assign translations = site.pages | where: "translation_of", page.translation_of -%}
+{%- else -%}
+  {%- assign source_page = page -%}
+  {%- assign translations = site.pages | where: "translation_of", page.path -%}
+{%- endif -%}
+{%- assign source_lang = source_page.lang | default: site.lang | default: "en" -%}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ page_lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +29,13 @@
   <meta name="theme-color" content="#f5f4f0">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="{{ page.canonical_url | default: page.url | absolute_url }}">
+{%- if source_page and translations.size > 0 %}
+  <link rel="alternate" hreflang="{{ source_page.lang | default: site.lang | default: 'en' }}" href="{{ source_page.canonical_url | default: source_page.url | absolute_url }}">
+  {%- for t in translations %}
+  <link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.canonical_url | default: t.url | absolute_url }}">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ source_page.canonical_url | default: source_page.url | absolute_url }}">
+{%- endif %}
 
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -19,7 +46,7 @@
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:description" content="{{ page.description | default: site.description | strip_newlines | escape }}">
   <meta property="og:url" content="{{ page.canonical_url | default: page.url | absolute_url }}">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="{{ og_locale }}">
   <meta property="og:image" content="{{ '/og-image.png' | absolute_url }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -39,7 +66,7 @@
     "headline": {{ page.title | jsonify }},
     "description": {{ page.description | default: site.description | strip_newlines | jsonify }},
     "url": {{ page.canonical_url | default: page.url | absolute_url | jsonify }},
-    "inLanguage": "en",
+    "inLanguage": {{ page_lang | jsonify }},
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "isPartOf": {
       "@type": "WebSite",
@@ -89,6 +116,17 @@
     <div class="wrap">
       <span class="brand">Agent Manifest</span>
       <span class="surface">{{ page.section | default: "Record" }}</span>
+      {%- if source_page and translations.size > 0 %}
+      <nav class="lang-switch" aria-label="{{ ui.language_nav | default: 'Language' }}">
+        {%- if page.translation_of %}
+        <a href="{{ source_page.url }}" hreflang="{{ source_lang }}" lang="{{ source_lang }}">{{ site.data.i18n[source_lang].language_name | default: source_lang }}</a>
+        {%- else %}
+        {%- for t in translations %}
+        <a href="{{ t.url }}" hreflang="{{ t.lang }}" lang="{{ t.lang }}">{{ site.data.i18n[t.lang].language_name | default: t.lang }}</a>
+        {%- endfor %}
+        {%- endif %}
+      </nav>
+      {%- endif %}
       <div class="boundary-rule" aria-hidden="true"></div>
     </div>
   </header>
@@ -105,6 +143,17 @@
   </nav>
   <main id="main">
     <div class="wrap">
+      {%- if page.translation_of and source_page %}
+      {%- capture source_link %}<a href="{{ source_page.url }}" hreflang="{{ source_lang }}" lang="{{ source_lang }}">{{ source_page.title | escape }}</a>{% endcapture %}
+      {%- capture spec_link %}<a href="/spec/v1.0/agent_manifest_v1.0.html" hreflang="en" lang="en">Agent Manifest v1.0</a>{% endcapture %}
+      <aside class="translation-notice" role="note" lang="{{ page_lang }}">
+        <p><strong>{{ ui.notice_title }}</strong> {{ ui.notice_body | replace: "%source%", source_link | replace: "%spec%", spec_link }}
+        {%- if page.source_reviewed %} {{ ui.reviewed_on | replace: "%date%", page.source_reviewed }}{% endif %}</p>
+        {%- if page.source_changed %}
+        <p class="translation-stale"><strong>{{ ui.stale_title }}</strong> {{ ui.stale_body | replace: "%date%", page.source_changed | replace: "%source%", source_link }}</p>
+        {%- endif %}
+      </aside>
+      {%- endif %}
       {{ content }}
     </div>
   </main>

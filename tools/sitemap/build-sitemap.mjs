@@ -141,6 +141,12 @@ function build() {
 
     const loc = urlFor(file);
 
+    // Jekyll does not build a page whose front matter says `published: false`.
+    if (/^published:\s*false\s*$/m.test(frontMatter(file) ?? '')) {
+      skipped.push([loc, 'published: false']);
+      continue;
+    }
+
     // A page that names another URL as its canonical is a duplicate rendering.
     // /spec/v1.0/spec.html is the Markdown form of the specification and says so
     // in its own front matter; the canonical HTML edition is already listed.
@@ -158,16 +164,40 @@ function build() {
   }
 
   entries.sort((a, b) => (a.loc < b.loc ? -1 : a.loc > b.loc ? 1 : 0));
+
+  // Alternate-language editions. A translation names its
+  // English source with `translation_of:`; that one-way declaration is the only
+  // source of the hreflang set, exactly as in _layouts/default.html, so the
+  // sitemap and the HTML cannot disagree. With no translation in the repository
+  // no namespace and no link is emitted and the file stays byte-identical.
+  const fmKey = (file, key) => frontMatter(file)?.match(new RegExp(`^${key}:\\s*(\\S+)\\s*$`, 'm'))?.[1]?.replace(/^["']|["']$/g, '');
+  const byFile = new Map(entries.map((e) => [e.file, e]));
+  const clusters = new Map();
+  for (const e of entries) {
+    const source = fmKey(e.file, 'translation_of');
+    if (!source) continue;
+    const src = byFile.get(source);
+    if (!src) throw new Error(`${e.file}: translation_of ${source} is not a page in the sitemap`);
+    if (!clusters.has(source)) clusters.set(source, [{ lang: fmKey(source, 'lang') || 'en', loc: src.loc }]);
+    clusters.get(source).push({ lang: fmKey(e.file, 'lang'), loc: e.loc });
+  }
+  for (const editions of clusters.values()) {
+    const links = [...editions, { lang: 'x-default', loc: editions[0].loc }];
+    for (const ed of editions) entries.find((x) => x.loc === ed.loc).alternates = links;
+  }
   const dupes = entries.filter((e, i) => i && e.loc === entries[i - 1].loc);
   if (dupes.length) throw new Error(`duplicate URLs: ${dupes.map((d) => d.loc).join(', ')}`);
 
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    clusters.size
+      ? '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+      : '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...entries.flatMap((e) => [
       '  <url>',
       `    <loc>${e.loc}</loc>`,
       `    <lastmod>${e.lastmod}</lastmod>`,
+      ...(e.alternates ?? []).map((a) => `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.loc}"/>`),
       '  </url>'
     ]),
     '</urlset>',
