@@ -1,0 +1,20 @@
+# Interface strings for translated pages (TRANSLATION_POLICY.md section 7).
+# One entry per language; the layout reads the entry for the page's `lang`.
+# Placeholders: %source% link to the English original, %spec% link to the
+# normative specification, %date% a front matter date. Adding a language adds
+# an entry here; the layout itself does not change.
+en:
+  language_name: English
+  language_nav: Language
+  og_locale: en_US
+es:
+  language_name: Español
+  language_nav: Idioma
+  og_locale: es_LA
+  notice_title: Traducción informativa, no normativa.
+  notice_body: Esta página traduce %source%. Si difieren, prevalece el original en inglés. La especificación normativa es solo la edición inglesa de %spec%.
+  reviewed_on: Traducción revisada el %date%.
+  stale_title: Traducción desactualizada.
+  stale_body: Se detectó el %date% que el original en inglés había cambiado después de la revisión de esta traducción. Consulte el texto vigente en %source%.
+  withdrawn_title: Traducción retirada.
+  withdrawn_body: Esta traducción se retiró el %date%. Consulte el original en inglés, que es el texto vigente, en %source%.

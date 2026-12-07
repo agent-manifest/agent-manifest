@@ -74,6 +74,20 @@ function twitterMeta(work) {
   return lines.join('\n');
 }
 
+// Alternate-language links (rule ASV-WEB-004). The
+// validator already requires reciprocal `web.hreflang`; this renders it. Each
+// edition stays self-canonical and lists itself plus every declared alternate,
+// so both ends of a pair carry the same set. A Work without translations emits
+// nothing, which keeps every existing landing byte-identical.
+function hreflangLinks(work, canonical) {
+  const alternates = (work.web?.hreflang ?? []).filter((h) => h && h.lang && h.href);
+  if (!alternates.length) return null;
+  const all = [{ lang: work.language, href: canonical }, ...alternates];
+  return all
+    .map((h) => `  <link rel="alternate" hreflang="${attr(h.lang)}" href="${attr(h.href)}">`)
+    .join('\n');
+}
+
 function signpostingLinks(work) {
   const sp = toSignposting(work);
   return sp.links
@@ -327,6 +341,7 @@ export function toLandingHTML(work, opts = {}) {
     `  <meta name="description" content="${attr(desc)}">`,
     `  <meta name="author" content="${attr((work.authors ?? []).map((a) => a.name_human).join(', '))}">`,
     `  <link rel="canonical" href="${attr(canonical)}">`,
+    hreflangLinks(work, canonical),
     staging ? '  <!-- STAGING ONLY: temporary index suppression; MUST be removed before production. Not a property of the Work. -->' : null,
     staging ? '  <meta name="robots" content="noindex, nofollow">' : null,
     '',

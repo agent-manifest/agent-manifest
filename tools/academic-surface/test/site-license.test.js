@@ -43,7 +43,7 @@ test('licences data: the default is the general licence of REUSE.toml and is def
 
 test('layout: footer and JSON-LD read the same resolved licence; no literal licence left', () => {
   const layout = read('_layouts', 'default.html');
-  assert.match(layout, /assign license_id = page\.license \| default: site\.data\.licenses\.default/);
+  assert.match(layout, /assign license_id = page\.license \| default: (source_page\.license \| default: )?site\.data\.licenses\.default/);
   assert.match(layout, /assign license = site\.data\.licenses\.licenses\[license_id\]/);
   assert.match(layout, /"license": \{\{ license\.url \| jsonify \}\}/);
   assert.match(layout, /<a href="\{\{ license\.url \}\}" rel="license">\{\{ license\.name \}\}<\/a>/);

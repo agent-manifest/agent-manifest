@@ -148,6 +148,13 @@
     .boundary-rule::before{ content:""; position:absolute; left:0; top:-1px;
       width:var(--boundary-seg); border-top:2px solid var(--ink); }
     header.site .boundary-rule{ flex:0 0 100%; margin-top:var(--s-4); }
+    /* LanguageSwitch (EDITORIAL-SYSTEM-v2.1.md Part IV, amendment G ratified
+       2026-12-06; TRANSLATION_POLICY.md section 7): the other edition's
+       language named in its own language, plain text link, no flags or icons;
+       rendered only where a published translation exists. Sits at the end of the
+       masthead line and wraps on narrow screens. */
+    header.site .lang-switch{ margin-left:auto; display:flex; gap:var(--s-3);
+      font-family:var(--mono); font-size:.8125rem; }
 
     nav.breadcrumb{ border-bottom:1px solid var(--rule); font-family:var(--mono); font-size:.75rem;
       letter-spacing:.02em; }
@@ -155,6 +162,13 @@
     nav.breadcrumb li{ color:var(--ink-2); }
     nav.breadcrumb li+li::before{ content:"/"; padding-right:.4rem; color:var(--ink-faint); }
     nav.breadcrumb [aria-current="page"]{ color:var(--ink); }
+
+    /* Alert (Part IV): left rule, sunken ground, muted register. Used for the
+       translation notice; rare by design. */
+    .translation-notice{ border-left:2px solid var(--rule-strong); background:var(--paper-sunk);
+      padding:var(--s-3) var(--s-4); margin:0 0 var(--s-6); color:var(--ink-2); font-size:.8125rem; }
+    .translation-notice p+p{ margin-top:var(--s-2); }
+    .translation-notice strong{ color:var(--ink); font-weight:500; }
 
     main{ padding:var(--s-7) 0 var(--s-8); }
 
