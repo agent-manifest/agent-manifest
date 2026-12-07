@@ -422,7 +422,7 @@ export function toLandingHTML(work, opts = {}) {
     '  </main>',
     siteFooter(
       'Agent Manifest — Academic Surface. Content licensed under ' +
-      `<a href="${attr(work.licenses?.[0]?.url)}" rel="license">${esc(work.licenses?.[0]?.spdx)}</a>. ` +
+      `<a href="${attr(work.licenses?.[0]?.url)}" rel="license">${esc(work.licenses?.[0]?.spdx)}</a>, except where otherwise noted. ` +
       'Preservation of record via Zenodo; citation via DOI.'
     ),
     COPY_SCRIPT
