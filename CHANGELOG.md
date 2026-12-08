@@ -18,6 +18,7 @@ specification has remained `manifest_version: 1.0` since [1.0].
 
 ### Added
 
+- Spanish translation of `WHAT_THIS_IS.md`, published at `/es/que-es-esto/` as the single page of the translation pilot (`TRANSLATION_POLICY.md` §9). Informative, not normative; reviewed on 2026-12-07 against the source text. Served in production since 2026-12-08, which is day 0 of the 30-day observation period. No other translation is planned until that period ends and a decision is recorded.
 - `ERRATA.md`: a register of every change made to files under `spec/v1.0/` after the `v1.0` tag (five entries, none changing a requirement), and readers' notes on the frozen text, including the Annex B example e-mail that fails `format: email`. A CI check now requires an entry for any future change under `spec/v1.0/`.
 
 ### Changed
