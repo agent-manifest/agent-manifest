@@ -85,7 +85,7 @@
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/docs/</loc>
-    <lastmod>2026-08-15</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/docs/ARCHITECTURE.html</loc>
@@ -122,6 +122,10 @@
   <url>
     <loc>https://agent-manifest-spec.org/docs/how-to-register.html</loc>
     <lastmod>2026-07-21</lastmod>
+  </url>
+  <url>
+    <loc>https://agent-manifest-spec.org/docs/record/</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/docs/registration-demo.html</loc>
