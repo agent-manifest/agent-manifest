@@ -26,6 +26,7 @@ specification governs where the two differ.
 
 ## Consuming
 - [Consuming a manifest](./consume/) — the path from not knowing what this is to one decision in your software taking a different branch because it read a declaration. Four minimal worked examples.
+- [Recording the declaration you relied on](./record/) — an informative practice for relying parties: what to keep at the moment of reliance, and what that record does and does not show.
 
 ## Tooling
 - [Command-line interface (CLI)](./cli/) — the Agent Manifest CLI: the command-line validator for v1.0 declarations. Package `@agent-manifest/cli`, command `agent-manifest`.
