@@ -1,0 +1,21 @@
+{
+  "name": "Payment Execution Agent (Scoped)",
+  "version": "1.0.0",
+  "schema_version": "1.1.0",
+  "description": "Executes pre-approved payments within declared limits.",
+  "authors": ["Example Payments Org - Ops Team"],
+  "created_at": "2026-12-14T00:00:00Z",
+  "skills": [
+    { "name": "business_professional/investment_trading/payments_integration", "id": 120304 }
+  ],
+  "locators": [
+    { "type": "url", "urls": ["https://agent.example.com/a2a"] }
+  ],
+  "annotations": {
+    "agent-manifest-spec.org/declaration_url": "https://agent-manifest-spec.org/examples/payment-execution-agent.json",
+    "agent-manifest-spec.org/declaration_sha256": "c7ed5995371eda851a124c1b0a6ae585d5621ba209cab7ee36a54ebe9fdaf6c6",
+    "agent-manifest-spec.org/manifest_version": "1.0",
+    "agent-manifest-spec.org/agent_id": "example.payment.execution.agent",
+    "agent-manifest-spec.org/note": "Informational reference to the operator's Agent Manifest v1.0 declaration. Not interpreted, verified or enforced by OASF. Annotation keys are illustrative and not registered."
+  }
+}

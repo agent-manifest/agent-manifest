@@ -1,6 +1,6 @@
 ---
 title: Security review context
-description: What a declared manifest contributes to a security review, and what it does not replace.
+description: "How a published Agent Manifest can inform a security review of an AI agent, and why it does not certify safety, guarantee compliance or replace governance."
 section: Governance
 ---
 
