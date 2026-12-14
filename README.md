@@ -7,6 +7,10 @@
 
 A minimal declaration layer for autonomous AI systems.
 
+*Agent Manifest v1.0 (Capucci, 2026), DOI 10.5281/zenodo.18833956. Several
+unrelated projects use the same name; see
+[projects with similar names](https://agent-manifest-spec.org/docs/comparison.html#projects-with-similar-names-or-adjacent-goals).*
+
 **Start here**
 
 - **Specification** — https://agent-manifest-spec.org/spec/v1.0/agent_manifest_v1.0.html

@@ -170,6 +170,17 @@ APIs, authentication, payment methods". This is the closest name collision, and
 it is also provider-side: it describes a service, where this project describes an
 agent. Same two words, different side of the interaction.
 
+**[agentrust-io/agent-manifest](https://github.com/agentrust-io/agent-manifest)** —
+a separate project that also uses the name "Agent Manifest". It describes itself
+as an "Agent Manifest SDK" (Python, Apache-2.0) that hardware-anchors the
+artifacts defining an agent at deployment, with its own specification (v0.2) and
+documentation at manifest.agentrust-io.com. It is a **signed record of what
+was deployed**, anchored to hardware; this project is an
+**unsigned public declaration of identity, authority and boundaries**, read
+before interaction. The two share a name and the words "before execution", not
+an origin, an author, a schema or a governance. When citing this project, use
+"Agent Manifest v1.0 (Capucci, 2026), DOI 10.5281/zenodo.18833956".
+
 **[Microsoft Agent Control Specification (ACS)](https://microsoft.github.io/agent-governance-toolkit/packages/agent-control-specification/)** —
 part of the Agent Governance Toolkit, described as a "stateless, deterministic,
 fail-closed policy decision runtime". A host sends ACS a policy manifest and a
@@ -181,7 +192,8 @@ this project evaluates it at run time. The two use the same word for different
 objects, and an ACS policy could take a published declaration into account.
 
 The comparison in this document is limited to what these projects state publicly
-about themselves, checked against their canonical surfaces in August 2026. Where
+about themselves, checked against their canonical surfaces in August 2026 (agentrust-io/agent-manifest:
+December 2026). Where
 a difference could not be demonstrated from those surfaces, it is not asserted
 here.
 
