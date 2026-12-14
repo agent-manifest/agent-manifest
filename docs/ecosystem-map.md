@@ -140,6 +140,19 @@ Package: [`@agent-manifest/cli`](https://www.npmjs.com/package/@agent-manifest/c
 
 -----
 
+## 6b. agent-manifest-client
+
+Repository: <https://github.com/agent-manifest/agent-manifest-client>
+
+Role: The reading side of the ecosystem — what a third party installs to read a published declaration. It ships two independently versioned packages:
+
+- [`@agent-manifest/schema`](https://www.npmjs.com/package/@agent-manifest/schema) — the v1.0 JSON Schema and a conformance corpus, distributed as data (CC0 1.0).
+- [`@agent-manifest/client`](https://www.npmjs.com/package/@agent-manifest/client) — a reading client that parses, canonicalises, fingerprints, compares and structurally validates declarations (Apache-2.0).
+
+Documentation: [/docs/consume/](./consume/)
+
+-----
+
 ## 7. boundary-handshake
 
 Repository: <https://github.com/agent-manifest/boundary-handshake>
