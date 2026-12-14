@@ -40,6 +40,12 @@ specification governs where the two differ.
 ## Positioning
 - [How Agent Manifest relates to A2A, MCP, agents.json, OASF, and Agent Spec](./comparison.md) — where Agent Manifest sits beside adjacent agent protocols, authorization, and provider-side policy.
 - [Agent Manifest and MAS-Lab](./comparison-mas-lab.md) — declaration layer vs. specification-driven runtime.
+- [Referencing an Agent Manifest from A2A and OASF](./interoperability/) — experimental, non-normative: field mapping (direct, partial, none), complete examples and a reproducible schema check for A2A 1.0.1 and OASF 1.1.0.
+
+## Reference documents
+- [Requirements index (v1.0)](../requirements/v1.0/) — every normative statement of the v1.0 specification, who it binds, and whether a manifest alone can decide it.
+- [Foundations](../foundations/) — pre-execution authority, [incident analysis of architectural gap patterns](../foundations/INCIDENT_ANALYSIS.md) and the Declarative Integrity Framework.
+- [Evaluations](../evaluations/) — self-applied Declarative Integrity Framework examples ([summary](../evaluations/DIF_EVALUATION_COMINT_minimal-example.md), [extended](../evaluations/DIF_EVALUATION_EXTENDED_minimal-example.md)).
 
 ## Specification
 - [Specification (HTML — canonical)](../spec/v1.0/agent_manifest_v1.0.html)

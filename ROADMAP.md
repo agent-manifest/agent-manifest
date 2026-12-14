@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-description: The stated direction of the Agent Manifest specification, and what is explicitly not planned.
+description: "Direction of the Agent Manifest specification after the frozen v1.0: foundation, exploratory validation, conditional extension, and what is not planned."
 section: Governance
 ---
 

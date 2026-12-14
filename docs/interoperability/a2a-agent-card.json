@@ -1,0 +1,35 @@
+{
+  "name": "Payment Execution Agent (Scoped)",
+  "description": "Executes pre-approved payments within declared limits.",
+  "supportedInterfaces": [
+    { "url": "https://agent.example.com/a2a", "protocolBinding": "JSONRPC", "protocolVersion": "1.0" }
+  ],
+  "provider": { "organization": "Example Payments Org", "url": "https://example.com" },
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "extensions": [
+      {
+        "uri": "https://agent-manifest-spec.org/ext/a2a/declaration-reference/v0",
+        "description": "Illustrative, unregistered extension URI. Points to the operator's Agent Manifest v1.0 declaration. Informational only: it grants nothing and A2A does not interpret or verify it.",
+        "required": false,
+        "params": {
+          "declaration_url": "https://agent-manifest-spec.org/examples/payment-execution-agent.json",
+          "sha256": "c7ed5995371eda851a124c1b0a6ae585d5621ba209cab7ee36a54ebe9fdaf6c6",
+          "manifest_version": "1.0",
+          "agent_id": "example.payment.execution.agent"
+        }
+      }
+    ]
+  },
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "execute-approved-payment",
+      "name": "Execute approved payment",
+      "description": "Executes a payment that a human has explicitly approved.",
+      "tags": ["payments"]
+    }
+  ]
+}

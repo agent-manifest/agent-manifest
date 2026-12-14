@@ -1,6 +1,6 @@
 ---
-title: Papers
-description: Writing by the author on the declaration layer, its published records, and their identifiers.
+title: Agent Manifest Papers
+description: "Agent Manifest Papers: four non-normative essays on declaration before execution, implicit authority, delegated mandate and the pre-execution identity gap."
 section: Research
 ---
 

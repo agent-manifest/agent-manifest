@@ -30,6 +30,7 @@ score agent behavior.
 - Stability:     https://agent-manifest-spec.org/STABILITY.html
 - Misconceptions: https://agent-manifest-spec.org/docs/MISCONCEPTIONS.html
 - Adjacent specs: https://agent-manifest-spec.org/docs/comparison.html
+- A2A / OASF reference example (experimental, not an official integration): https://agent-manifest-spec.org/docs/interoperability/
 - Foundations:   https://agent-manifest-spec.org/foundations/
 - Public comment: https://agent-manifest-spec.org/nist-comment/nist-comment-2026.html
 

@@ -1,6 +1,6 @@
 ---
 title: Terminology (v1.x)
-description: The governed vocabulary of the Agent Manifest v1.x specification, with one canonical form per term.
+description: "The governed vocabulary of Agent Manifest v1.x: identity, responsible party, scope, autonomy, risk, stopping authority, audit surface and the three layers."
 section: Concept
 ---
 

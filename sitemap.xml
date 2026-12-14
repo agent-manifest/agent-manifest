@@ -30,11 +30,11 @@
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/PAPERS.html</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/ROADMAP.html</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/SECURITY.html</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/SECURITY_REVIEW_CONTEXT.html</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/STABILITY.html</loc>
@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/TERMINOLOGY.html</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/TRANSLATION_POLICY.html</loc>
@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/VERSIONING_POLICY.html</loc>
-    <lastmod>2026-08-15</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/WELL_KNOWN.html</loc>
@@ -85,7 +85,7 @@
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/docs/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/docs/ARCHITECTURE.html</loc>
@@ -122,6 +122,10 @@
   <url>
     <loc>https://agent-manifest-spec.org/docs/how-to-register.html</loc>
     <lastmod>2026-07-21</lastmod>
+  </url>
+  <url>
+    <loc>https://agent-manifest-spec.org/docs/interoperability/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://agent-manifest-spec.org/docs/record/</loc>

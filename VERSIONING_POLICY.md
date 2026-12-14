@@ -1,6 +1,6 @@
 ---
 title: Versioning policy
-description: How the repository version and the specification version relate, and which one is authoritative.
+description: "How Agent Manifest keeps the repository version (Git tags) apart from the specification version (manifest_version), and why the latter is authoritative."
 section: Governance
 ---
 
