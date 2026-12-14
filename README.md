@@ -7,16 +7,26 @@
 
 A minimal declaration layer for autonomous AI systems.
 
+*Agent Manifest v1.0 (Capucci, 2026), DOI 10.5281/zenodo.18833956. Several
+unrelated projects use the same name; see
+[projects with similar names](https://agent-manifest-spec.org/docs/comparison.html#projects-with-similar-names-or-adjacent-goals).*
+
 **Start here**
 
 - **Specification** — https://agent-manifest-spec.org/spec/v1.0/agent_manifest_v1.0.html
 - **Schema** — https://agent-manifest-spec.org/spec/v1.0/schema.json
 - **Generator (Ambassador)** — https://agent-manifest.github.io/agent-manifest-ambassador/
 - **Registry / Discovery** — https://agent-manifest-spec.org/.well-known/agent-manifest-registry.json
+- **Reading client (npm)** — [`@agent-manifest/client`](https://www.npmjs.com/package/@agent-manifest/client) · https://agent-manifest-spec.org/docs/consume/
+- **Command-line validator (npm)** — [`@agent-manifest/cli`](https://www.npmjs.com/package/@agent-manifest/cli) · https://agent-manifest-spec.org/docs/cli/
 
 -----
 
 ## Canonical Specification (v1.0)
+
+Agent Manifest v1.0 — Core Declarative Specification. Hernán Alfredo Capucci
+([ORCID 0009-0008-7216-3032](https://orcid.org/0009-0008-7216-3032)).
+First published 2 March 2026, DOI [10.5281/zenodo.18833956](https://doi.org/10.5281/zenodo.18833956).
 
 - **HTML (rendered canonical document):**  
   https://agent-manifest-spec.org/spec/v1.0/agent_manifest_v1.0.html
@@ -280,6 +290,23 @@ Agents and runtimes that perform actions.
 
 Without structured declaration, validation is fragile.  
 Without validation, accountability erodes.
+
+-----
+
+## Implementations
+
+The specification is implemented by published, independently versioned packages.
+None of them is part of the normative specification; each consumes it.
+
+| Package | What it does | Repository | Documentation |
+|---|---|---|---|
+| [`@agent-manifest/schema`](https://www.npmjs.com/package/@agent-manifest/schema) | The v1.0 JSON Schema and its conformance corpus, distributed as data | [agent-manifest-client](https://github.com/agent-manifest/agent-manifest-client) | — |
+| [`@agent-manifest/client`](https://www.npmjs.com/package/@agent-manifest/client) | Reading client: parses, canonicalises, fingerprints, compares and structurally validates declarations | [agent-manifest-client](https://github.com/agent-manifest/agent-manifest-client) | [/docs/consume/](https://agent-manifest-spec.org/docs/consume/) |
+| [`@agent-manifest/cli`](https://www.npmjs.com/package/@agent-manifest/cli) | Command-line validator (`agent-manifest validate`) | [agent-manifest-cli](https://github.com/agent-manifest/agent-manifest-cli) | [/docs/cli/](https://agent-manifest-spec.org/docs/cli/) |
+
+The current releases (`schema` 0.1.0, `client` 0.1.1, `cli` 0.1.2) carry npm
+provenance attestations.
+The packages validate structure only: they do not certify, score or enforce.
 
 -----
 

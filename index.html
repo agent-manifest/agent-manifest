@@ -52,7 +52,7 @@
     "url": "https://agent-manifest-spec.org/",
     "inLanguage": "en",
     "version": "1.0",
-    "datePublished": "2026",
+    "datePublished": "2026-03-02",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "identifier": "https://doi.org/10.5281/zenodo.18833956",
     "isAccessibleForFree": true,
@@ -71,6 +71,51 @@
       "name": "Agent Manifest Project",
       "url": "https://agent-manifest-spec.org/"
     }
+  }
+  </script>
+
+  <!-- JSON-LD: published implementations of the specification -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "@agent-manifest/schema",
+        "description": "The Agent Manifest v1.0 JSON Schema and its conformance corpus, distributed as data.",
+        "codeRepository": "https://github.com/agent-manifest/agent-manifest-client",
+        "url": "https://www.npmjs.com/package/@agent-manifest/schema",
+        "license": "https://spdx.org/licenses/CC0-1.0",
+        "author": { "@type": "Person", "name": "Hernán Alfredo Capucci", "identifier": "https://orcid.org/0009-0008-7216-3032" },
+        "isBasedOn": "https://doi.org/10.5281/zenodo.18833956"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "@agent-manifest/client",
+        "description": "Reading client for Agent Manifest v1.0 declarations: parses, canonicalises, fingerprints, compares and structurally validates them.",
+        "codeRepository": "https://github.com/agent-manifest/agent-manifest-client",
+        "url": "https://agent-manifest-spec.org/docs/consume/",
+        "sameAs": "https://www.npmjs.com/package/@agent-manifest/client",
+        "programmingLanguage": "JavaScript",
+        "runtimePlatform": "Node.js",
+        "license": "https://spdx.org/licenses/Apache-2.0",
+        "author": { "@type": "Person", "name": "Hernán Alfredo Capucci", "identifier": "https://orcid.org/0009-0008-7216-3032" },
+        "isBasedOn": "https://doi.org/10.5281/zenodo.18833956"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "@agent-manifest/cli",
+        "description": "Command-line validator for Agent Manifest v1.0 declarations (structural validation against the v1.0 JSON Schema).",
+        "codeRepository": "https://github.com/agent-manifest/agent-manifest-cli",
+        "url": "https://agent-manifest-spec.org/docs/cli/",
+        "sameAs": "https://www.npmjs.com/package/@agent-manifest/cli",
+        "programmingLanguage": "JavaScript",
+        "runtimePlatform": "Node.js",
+        "license": "https://spdx.org/licenses/Apache-2.0",
+        "author": { "@type": "Person", "name": "Hernán Alfredo Capucci", "identifier": "https://orcid.org/0009-0008-7216-3032" },
+        "isBasedOn": "https://doi.org/10.5281/zenodo.18833956"
+      }
+    ]
   }
   </script>
 
@@ -126,7 +171,7 @@
     <p class="tagline">A minimal declaration layer for autonomous AI systems</p>
     <p class="doi">
       <a href="https://doi.org/10.5281/zenodo.18833956">https://doi.org/10.5281/zenodo.18833956</a>
-      <span class="note">— CC BY 4.0</span>
+      <span class="note">— v1.0, first published 2 March 2026 · CC BY 4.0</span>
     </p>
     <div class="boundary-rule" aria-hidden="true"></div>
   </div>
@@ -190,7 +235,7 @@
         </li>
         <li>
           <a class="name" href="/spec/v1.0/schema.json">JSON Schema</a>
-          <p class="desc">Normative schema for structural validation.</p>
+          <p class="desc">Normative schema for structural validation. Also distributed, with its conformance corpus, as the npm package <code>@agent-manifest/schema</code>.</p>
           <div class="path">/spec/v1.0/schema.json</div>
         </li>
         <li>

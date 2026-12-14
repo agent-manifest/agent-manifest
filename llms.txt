@@ -20,6 +20,8 @@ score agent behavior.
 - Declaration Layers: https://agent-manifest-spec.org/works/declaration-layers/
                  DOI https://doi.org/10.5281/zenodo.18880520
 - CLI (docs):    https://agent-manifest-spec.org/docs/cli/
+- Reading client (docs): https://agent-manifest-spec.org/docs/consume/
+- Ecosystem map: https://agent-manifest-spec.org/docs/ecosystem-map.html
 - Contact:       https://agent-manifest-spec.org/contact/
 - Privacy:       https://agent-manifest-spec.org/privacy/
 - Governance:    https://agent-manifest-spec.org/GOVERNANCE.html
@@ -41,6 +43,7 @@ score agent behavior.
 - Diplomat (API):      https://github.com/agent-manifest/agent-manifest-diplomat
 - Boundary Handshake:  https://github.com/agent-manifest/boundary-handshake
 - Command-line interface (CLI): https://github.com/agent-manifest/agent-manifest-cli
+- Reading client + schema package: https://github.com/agent-manifest/agent-manifest-client
 - ∈ Principle:         https://github.com/agent-manifest/e-principle
 - Agentic surface research: https://github.com/agent-manifest/agentic-surface-research
 - Ambassador (live):   https://agent-manifest.github.io/agent-manifest-ambassador/
@@ -49,6 +52,7 @@ score agent behavior.
 
 - DOI:     https://doi.org/10.5281/zenodo.18833956
 - Version: 1.0
+- First published: 2026-03-02 (v1.0, Zenodo)
 - License: CC BY 4.0 (specification and documentation)
 - Author:  Hernán Alfredo Capucci
 - ORCID:   https://orcid.org/0009-0008-7216-3032
@@ -74,6 +78,22 @@ command-line validator for Agent Manifest v1.0 declarations.
 - Install:       npm install -g @agent-manifest/cli
 - Not:           it does not certify, score, enforce, or execute anything, and it
                  does not define the specification — it consumes it.
+
+## Published packages (npm)
+
+All three consume the v1.0 specification; none of them defines it. Structural
+validation only: they do not certify, score, enforce, or execute anything.
+
+- @agent-manifest/schema  0.1.0  the v1.0 JSON Schema and conformance corpus, as data
+                                 https://www.npmjs.com/package/@agent-manifest/schema
+- @agent-manifest/client  0.1.1  reading client: parse, canonicalise, fingerprint,
+                                 compare and validate declarations (Apache-2.0)
+                                 https://www.npmjs.com/package/@agent-manifest/client
+                                 docs: https://agent-manifest-spec.org/docs/consume/
+- @agent-manifest/cli     0.1.2  command-line validator (see above)
+                                 https://www.npmjs.com/package/@agent-manifest/cli
+
+Repository for schema and client: https://github.com/agent-manifest/agent-manifest-client
 
 ## Core doctrine
 
