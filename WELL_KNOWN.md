@@ -39,6 +39,16 @@ document, which is published and reachable today; it is what the site's status
 table means by "Discovery endpoint". Neither one implies that agents are
 discovered automatically — see sections 3 and 4.
 
+### Other files at the same path
+
+The path `/.well-known/agent-manifest.json` is not registered with IANA, and
+some unrelated projects serve files with other formats under the same name. A
+consumer can tell an Agent Manifest declaration apart by its content, not by
+its location: the document declares `"manifest_version": "1.0"` and validates
+against the [v1.0 JSON Schema](https://agent-manifest-spec.org/spec/v1.0/schema.json).
+A `$schema` member pointing to that schema, as in the example below, is a
+helpful hint but is not required.
+
 ---
 
 ## 2. Manifest Format
@@ -164,7 +174,15 @@ Manifests published at this location can be retrieved by other agents and toolin
 
 ---
 
-## 7. Status
+## 7. Reading and checking a published manifest
+
+- [Reading a manifest from your own software](/docs/consume/) — the reading client `@agent-manifest/client`.
+- [Command-line interface](/docs/cli/) — validate a declaration with `@agent-manifest/cli`.
+- [Referencing a manifest from A2A and OASF](/docs/interoperability/) — experimental, non-normative example.
+
+---
+
+## 8. Status
 
 This document defines the canonical discovery endpoint for Agent Manifest declarations.
 
