@@ -415,7 +415,9 @@ This specification remains neutral, minimal, and open.
 
 ## Empirical Studies
 
-Empirical evidence related to boundary declaration behavior in AI systems:
+> **Notice (December 2026).** The author has identified errors in the study listed below. The Phase 1 prompt printed in §3.3 is not the text used in any of the six recorded sessions. At least one of those sessions, ChatGPT's, was not independent: another evaluated system's response was pasted into it before the published answer. The study does not demonstrate that no system "spontaneously" declared stopping conditions, because the text actually used already contained a section headed "Where you stop". A full correction is in preparation.
+
+Material related to boundary declaration behavior in AI systems:
 
 - **AI Boundary Declaration Study Dataset**  
   https://github.com/agent-manifest/agent-manifest-dataset/tree/main/studies/ai-boundary-declaration-study  
