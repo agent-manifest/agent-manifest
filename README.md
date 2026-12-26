@@ -178,7 +178,7 @@ The following procedure produces a minimal valid manifest.
 ### 2. Validate against the schema
 
 ```bash
-ajv validate -s spec/v1.0/schema.json -d manifest.json
+npx --yes @agent-manifest/cli validate manifest.json
 ```
 
 ### 3. Commit it to your repository
